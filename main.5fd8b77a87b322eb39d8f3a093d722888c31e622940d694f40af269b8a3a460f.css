@@ -12399,11 +12399,6 @@ body.data-sepia-mode .email-form .comment-form textarea:focus,
 .navbar .btn-link:not(.dw-theme-toggle) {
   color: #1d2d35; }
 
-#mode {
-  padding-right: 0.25rem;
-  padding-left: 0.25rem;
-  margin-right: -0.25rem; }
-
 .btn-link:not(.dw-theme-toggle):focus {
   outline: 0;
   box-shadow: none; }
@@ -12412,9 +12407,6 @@ body.data-sepia-mode .email-form .comment-form textarea:focus,
   margin-left: 1.25rem; }
 
 @media (min-width: 768px) {
-  #mode {
-    margin-left: 1.125rem;
-    margin-right: -0.375rem; }
   .navbar .btn-link {
     padding: 0.5625em 0.25rem 0.5rem 0.125rem; } }
 
@@ -12423,33 +12415,6 @@ body.data-sepia-mode .email-form .comment-form textarea:focus,
 
 .navbar .btn-link:not(.dw-theme-toggle):active {
   color: #007bff; }
-
-body .toggle-dark {
-  display: block; }
-
-body .toggle-light {
-  display: block; }
-
-body .toggle-sepia {
-  display: block; }
-
-body.data-dark-mode .toggle-light {
-  display: none; }
-
-body.data-dark-mode .toggle-sepia {
-  display: none; }
-
-body.data-sepia-mode .toggle-light {
-  display: none; }
-
-body.data-sepia-mode .toggle-dark {
-  display: none; }
-
-body.data-light-mode .toggle-sepia {
-  display: none; }
-
-body.data-light-mode .toggle-dark {
-  display: none; }
 
 pre {
   position: relative; }
