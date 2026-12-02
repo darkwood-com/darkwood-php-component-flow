@@ -12850,6 +12850,12 @@ button#doks-versions {
   margin-right: -0.5625rem;
   margin-left: 0; }
 
+@media (max-width: 767.98px) {
+  .dw-navbar .offcanvas .dw-header-actions .dw-header-icon-button {
+    inline-size: auto;
+    justify-content: flex-start;
+    padding-inline: var(--dw-space-2); } }
+
 .offcanvas .nav-link, .offcanvas .banner .nav a, .banner .nav .offcanvas a {
   color: #1d2d35; }
 
