@@ -654,7 +654,16 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
 </span></span><span style="display:flex;"><span>west: -2 cm check
 </span></span></code></pre></div><p>An out-of-tolerance sum identifies a route to investigate. Repeated measurements or independent reference points are needed to identify the erroneous reading.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/measurement-loop-audit.php">Open the PHP source</a>. Original example for Darkwood Code Calendar 2026 edition 07.</p>
-`}).add({id:17,href:"https://flow.darkwood.com/docs/getting-started/seek-in-blocks/",title:"Seek in Blocks",description:"Read positions in variable-length blocks with a cumulative index.",content:`<h1 id="seek-in-blocks">Seek in Blocks</h1>
+`}).add({id:17,href:"https://flow.darkwood.com/docs/getting-started/renewable-load-windows/",title:"Renewable Load Windows",description:"Check a fictional three-window load schedule with Darkwood Flow.",content:`<h1 id="renewable-load-windows">Renewable Load Windows</h1>
+<p>If electricity generation changes over a shift, flexible loads can move to a window with enough capacity. This example audits a proposed schedule in fictional units. The first job sums the assigned loads within each window. The second reports whether they fit.</p>
+<p>Run from the Flow package root:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>php examples/renewable-load-windows.php
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>A 4/4 ready
+</span></span><span style="display:flex;"><span>B 5/5 ready
+</span></span><span style="display:flex;"><span>C 4/3 over capacity
+</span></span></code></pre></div><p>Window C needs one unit of headroom or a change to the schedule. The example uses fixed capacities and evaluates a supplied plan.</p>
+<p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/renewable-load-windows.php">PHP source</a></p>
+`}).add({id:18,href:"https://flow.darkwood.com/docs/getting-started/seek-in-blocks/",title:"Seek in Blocks",description:"Read positions in variable-length blocks with a cumulative index.",content:`<h1 id="seek-in-blocks">Seek in Blocks</h1>
 <p>Three short synthetic blocks occupy logical offsets 0 through 9. The first stage records exclusive end offsets. Binary search in the second stage locates the first end greater than each requested zero-based offset. The previous end gives the start of the selected block.</p>
 <p>Run from the Flow package root:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>php examples/seek-in-blocks.php
@@ -665,7 +674,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
 </span></span><span style="display:flex;"><span>9: block 2, local offset 1 → J
 </span></span></code></pre></div><p>The example uses ASCII marks and a byte-based index. With Unicode, choose an offset unit and use it consistently when indexing and reading.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/seek-in-blocks.php">Open the PHP source</a>. Original example for Darkwood Code Calendar 2026 edition 08.</p>
-`}).add({id:18,href:"https://flow.darkwood.com/docs/getting-started/audit-a-route/",title:"Audit a Closed Route",description:"Check local junctions and verify that a six-stop route is one connected circuit.",content:`<p>Two depot layouts give every stop exactly two neighbours. Only one layout is
+`}).add({id:19,href:"https://flow.darkwood.com/docs/getting-started/audit-a-route/",title:"Audit a Closed Route",description:"Check local junctions and verify that a six-stop route is one connected circuit.",content:`<p>Two depot layouts give every stop exactly two neighbours. Only one layout is
 connected. This Flow example builds an adjacency list, walks each component,
 then reports whether a single closed tour reaches every stop.</p>
 <p>From the Flow component root, run:</p>
@@ -674,7 +683,7 @@ then reports whether a single closed tour reaches every stop.</p>
 </span></span><span style="display:flex;"><span>one route: A,B,C,D,E,F → one closed route
 </span></span></code></pre></div><p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/audit-a-route.php">Open the PHP source</a>.
 The depot layouts are synthetic.</p>
-`}).add({id:19,href:"https://flow.darkwood.com/docs/getting-started/daily-lidar-canopy-profile/",title:"Read a Canopy Profile",description:"Aggregate synthetic LiDAR returns by height band and disclose the valid sample count.",content:`<p>This Darkwood Daily example applies a two-step Flow pipeline to two synthetic tiles.
+`}).add({id:20,href:"https://flow.darkwood.com/docs/getting-started/daily-lidar-canopy-profile/",title:"Read a Canopy Profile",description:"Aggregate synthetic LiDAR returns by height band and disclose the valid sample count.",content:`<p>This Darkwood Daily example applies a two-step Flow pipeline to two synthetic tiles.
 It counts ground, understory and canopy returns separately, then reports the share of
 canopy returns among the valid observations. Values below 0.5 m are tagged as ground,
 values from 0.5 m up to 2 m as understory, and values of 2 m or more as canopy.</p>
@@ -686,7 +695,7 @@ values from 0.5 m up to 2 m as understory, and values of 2 m or more as canopy.<
 are illustrative and the percentage describes the fraction of sample returns, not
 canopy cover or a result from the Calperum dataset.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/daily-lidar-canopy-profile.php">Open the PHP source</a>.</p>
-`}).add({id:20,href:"https://flow.darkwood.com/docs/getting-started/daily-editorial-labs/",title:"Darkwood Daily Labs",description:"Sixteen executable Flow examples accompanying the Darkwood Daily editorial series.",content:`<p>Each lab runs a small synthetic example and checks the result.
+`}).add({id:21,href:"https://flow.darkwood.com/docs/getting-started/daily-editorial-labs/",title:"Darkwood Daily Labs",description:"Sixteen executable Flow examples accompanying the Darkwood Daily editorial series.",content:`<p>Each lab runs a small synthetic example and checks the result.
 From the Flow component root, run all the labs or pass one lab name:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>php examples/daily-editorial-labs.php
 </span></span><span style="display:flex;"><span>php examples/daily-editorial-labs.php repeated-hour
@@ -752,4 +761,4 @@ The C row fails the total check.</p>
 <p><code>snow-water</code> converts depth in centimetres and density in kilograms per
 cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 350 kg/m³ yield 60 and 140 mm. Missing density leaves the result unknown.</p>
-`}).add({id:21,href:"https://flow.darkwood.com/docs/getting-started/",title:"Getting Started",description:"Getting Started Flow.",content:""}).add({id:22,href:"https://flow.darkwood.com/docs/",title:"Docs",description:"Docs Flow.",content:""}),search.addEventListener("input",t,!0),suggestions.addEventListener("click",n,!0);function t(){const n=5;var s=this.value,o=e.search(s,{limit:n,enrich:!0});suggestions.classList.remove("d-none"),suggestions.innerHTML="";const t={};o.forEach(e=>{e.result.forEach(e=>{t[e.doc.href]=e.doc})});for(const s in t){const o=t[s],e=document.createElement("div");if(e.innerHTML="<a href><span></span><span></span></a>",e.querySelector("a").href=s,e.querySelector("span:first-child").textContent=o.title,e.querySelector("span:nth-child(2)").textContent=o.description,suggestions.appendChild(e),suggestions.childElementCount==n)break}}function n(){for(;suggestions.lastChild;)suggestions.removeChild(suggestions.lastChild);return!1}})()
+`}).add({id:22,href:"https://flow.darkwood.com/docs/getting-started/",title:"Getting Started",description:"Getting Started Flow.",content:""}).add({id:23,href:"https://flow.darkwood.com/docs/",title:"Docs",description:"Docs Flow.",content:""}),search.addEventListener("input",t,!0),suggestions.addEventListener("click",n,!0);function t(){const n=5;var s=this.value,o=e.search(s,{limit:n,enrich:!0});suggestions.classList.remove("d-none"),suggestions.innerHTML="";const t={};o.forEach(e=>{e.result.forEach(e=>{t[e.doc.href]=e.doc})});for(const s in t){const o=t[s],e=document.createElement("div");if(e.innerHTML="<a href><span></span><span></span></a>",e.querySelector("a").href=s,e.querySelector("span:first-child").textContent=o.title,e.querySelector("span:nth-child(2)").textContent=o.description,suggestions.appendChild(e),suggestions.childElementCount==n)break}}function n(){for(;suggestions.lastChild;)suggestions.removeChild(suggestions.lastChild);return!1}})()
