@@ -195,4 +195,10 @@ measurements within two units of the reference. Confirmation lands at index 3
 &lt;h2 id="artist-split"&gt;Artist split&lt;/h2&gt;
 &lt;p&gt;&lt;code&gt;artist-split&lt;/code&gt; holds out both tracks by artist A for the test set. Only B&amp;rsquo;s
 track enters training. Grouping by artist avoids evaluating on a performer
-whose other tracks already appeared in training.&lt;/p&gt;</description></item></channel></rss>
+whose other tracks already appeared in training.&lt;/p&gt;</description></item><item><title>Dispatch ledger</title><link>https://flow.darkwood.com/docs/getting-started/dispatch-ledger/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/dispatch-ledger/</guid><description>&lt;p&gt;Run &lt;code&gt;php examples/dispatch-ledger.php&lt;/code&gt; from the Flow package after installing dependencies.&lt;/p&gt;
+&lt;p&gt;The flow receives a batch of dispatch events with stable parcel labels. The first attempt for A3 fails, so a later event can deliver it. B7 has its own label. The final A3 event finds a committed delivery in the ledger.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;A3 retry
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;A3 delivered
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;B7 delivered
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;A3 duplicate
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The example keeps the ledger in memory for one run. A service that receives messages concurrently or across restarts needs a persistent uniqueness guarantee around the effect.&lt;/p&gt;</description></item></channel></rss>
