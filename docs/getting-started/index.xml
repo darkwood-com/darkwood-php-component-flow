@@ -282,7 +282,29 @@ whose other tracks already appeared in training.&lt;/p&gt;</description></item><
 042 render separately
 043 inspect
 &lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;Change the width of 041 to 400. It now needs a separate render even though the revision matches. A missing record on 043 calls for inspection. No files are overwritten.&lt;/p&gt;</description></item><item><title>Gate Echoes</title><link>https://flow.darkwood.com/docs/getting-started/gate-echoes/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/gate-echoes/</guid><description>&lt;p&gt;One dispatcher sends five events to one board. Run the example from the Flow component root.&lt;/p&gt;
+&lt;p&gt;Change the width of 041 to 400. It now needs a separate render even though the revision matches. A missing record on 043 calls for inspection. No files are overwritten.&lt;/p&gt;</description></item><item><title>Gap Budget</title><link>https://flow.darkwood.com/docs/getting-started/gap-budget/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/gap-budget/</guid><description>&lt;p&gt;Run &lt;strong&gt;php examples/gap-budget.php&lt;/strong&gt; from the Flow component. The first stage fills each part in order, opening a new one only when the next phrase would exceed 15,000,000 bytes. The second prints the remaining budget.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Part&lt;/th&gt;
+&lt;th&gt;Phrases in bytes&lt;/th&gt;
+&lt;th&gt;Room left&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;7,000,000 + 8,000,000&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;6,000,000&lt;/td&gt;
+&lt;td&gt;9,000,000&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Try swapping the last two phrases. The first part then leaves 2,000,000 bytes. These are sample sizes. Measure the encoded file again after adding headers or overlap.&lt;/p&gt;</description></item><item><title>Gate Echoes</title><link>https://flow.darkwood.com/docs/getting-started/gate-echoes/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/gate-echoes/</guid><description>&lt;p&gt;One dispatcher sends five events to one board. Run the example from the Flow component root.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;php examples/gate-echoes.php
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;A at 0, C at 10, D at 20
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The first stage keeps the first occurrence of every run ID. The second remembers when a normalized message last appeared. B was processed at minute 6 and kept off the board. When it returns at minute 20, its ID is already known. D can therefore use that slot. Try giving B a new ID at minute 20 and see which run wins.&lt;/p&gt;</description></item><item><title>Ice Maze Audit</title><link>https://flow.darkwood.com/docs/getting-started/ice-maze/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/ice-maze/</guid><description>&lt;p&gt;Run &lt;code&gt;php examples/ice-maze.php&lt;/code&gt; in the Flow component. The pipeline reads the &lt;a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/ice-maze.txt"&gt;frozen maze&lt;/a&gt; for seed 20261217.&lt;/p&gt;
