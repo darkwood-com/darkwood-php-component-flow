@@ -311,7 +311,30 @@ whose other tracks already appeared in training.&lt;/p&gt;</description></item><
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;204 rooms, 203 passages, 23 dead ends
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Only odd rows and odd columns contain room centers, counting from zero. The first stage counts the open sides of each room. The second divides their sum by two because a passage touches two rooms. Rooms with one open side are dead ends. The final stage prints the totals.&lt;/p&gt;</description></item><item><title>Lamp Census</title><link>https://flow.darkwood.com/docs/getting-started/lamp-census/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/lamp-census/</guid><description>&lt;p&gt;&lt;a href="https://flow.darkwood.com/wreath.html"&gt;Explore the interactive wreath (French controls)&lt;/a&gt;. Press + for one tick or drag the slider to compare the start and end.&lt;/p&gt;
 &lt;p&gt;Run &lt;code&gt;php examples/lamp-census.php&lt;/code&gt; in the Flow component. The first stage updates 23 lamps simultaneously. A lamp lights up when one or three lamps in its neighborhood are on, including itself. The stage records a count only if the entire arrangement is new.&lt;/p&gt;
-&lt;p&gt;The second stage groups those counts. The last stage multiplies each brightness by its frequency to check the energy bill for one cycle.&lt;/p&gt;</description></item><item><title>Rank Gallery Routes</title><link>https://flow.darkwood.com/docs/getting-started/rank-gallery-routes/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/rank-gallery-routes/</guid><description>&lt;p&gt;Compare routes between two museum wings. Each terminal-to-terminal leg is already measured and each doorway adds one step. The pipeline sums each route, sorts the totals, and prints the results.&lt;/p&gt;
+&lt;p&gt;The second stage groups those counts. The last stage multiplies each brightness by its frequency to check the energy bill for one cycle.&lt;/p&gt;</description></item><item><title>Proof Roster</title><link>https://flow.darkwood.com/docs/getting-started/proof-roster/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/proof-roster/</guid><description>&lt;p&gt;Run &lt;strong&gt;php examples/proof-roster.php&lt;/strong&gt; in the Flow component. Three completion events arrive. One test ran twice and another never reported.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Name&lt;/th&gt;
+&lt;th&gt;Observation&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;login&lt;/td&gt;
+&lt;td&gt;observed&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;export&lt;/td&gt;
+&lt;td&gt;repeated&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;refund&lt;/td&gt;
+&lt;td&gt;missing&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Replace the second export with refund. The roster now balances. This stage checks the presence of expected names only. Check the result of each test and reject unexpected names before approving a release.&lt;/p&gt;</description></item><item><title>Rank Gallery Routes</title><link>https://flow.darkwood.com/docs/getting-started/rank-gallery-routes/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/rank-gallery-routes/</guid><description>&lt;p&gt;Compare routes between two museum wings. Each terminal-to-terminal leg is already measured and each doorway adds one step. The pipeline sums each route, sorts the totals, and prints the results.&lt;/p&gt;
 &lt;p&gt;Run from the Flow component root.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;php examples/rank-gallery-routes.php
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;South: 9 steps
