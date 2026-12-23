@@ -963,12 +963,35 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 </span></span><span style="display:flex;"><span>AB: 10 credits
 </span></span></code></pre></div><p>The first stage prices each complete schedule. The next sorts the totals. The last prints the ranking. Change the evening price of B to 4 to make both schedules cost 5. At 3, AB wins.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/slot-costs.php">Read the PHP example</a> or <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day15">try the full 24-edition challenge</a>.</p>
-`}).add({id:42,href:"https://flow.darkwood.com/docs/getting-started/topic-bridges/",title:"Topic Bridges",description:"Find intermediate cards by intersecting topics in PHP.",content:`<p>Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.</p>
+`}).add({id:42,href:"https://flow.darkwood.com/docs/getting-started/slot-waste/",title:"Slot Waste",description:"Find padding slots in two different schedules for four token sequences.",content:`<p>Run <strong>php examples/slot-waste.php</strong> in Flow. Each pair is padded to the longer sequence. The first stage measures the length difference in each pair. The second adds the two gaps.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Input lengths</th>
+					<th style="text-align: right">Empty slots</th>
+					<th style="text-align: right">Total slots</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>2, 9, 3, 8</td>
+					<td style="text-align: right">7 + 5 = 12</td>
+					<td style="text-align: right">34</td>
+			</tr>
+			<tr>
+					<td>2, 3, 8, 9</td>
+					<td style="text-align: right">1 + 1 = 2</td>
+					<td style="text-align: right">24</td>
+			</tr>
+	</tbody>
+</table>
+<p>Try four equal lengths. Both schedules now have zero padding. Measure wait time independently if requests arrive one by one.</p>
+`}).add({id:43,href:"https://flow.darkwood.com/docs/getting-started/topic-bridges/",title:"Topic Bridges",description:"Find intermediate cards by intersecting topics in PHP.",content:`<p>Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>php examples/topic-bridges.php
 </span></span><span style="display:flex;"><span>php examples/topic-bridges.php php
 </span></span></code></pre></div><p>The first run lists three choices. Uniflow shares PHP with the starting card but has no topic in common with Slide. Ignoring PHP removes all three routes. This only rules out two-hop routes among the candidates. Use the <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day14">full graph traversal</a> to check longer paths.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/topic-bridges.php">Open the PHP example</a></p>
-`}).add({id:43,href:"https://flow.darkwood.com/docs/getting-started/yield-ledger/",title:"Yield Ledger",description:"Keep the cost of rejected batches when comparing two ticket desks.",content:`<p>Run <strong>php examples/yield-ledger.php</strong> from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.</p>
+`}).add({id:44,href:"https://flow.darkwood.com/docs/getting-started/yield-ledger/",title:"Yield Ledger",description:"Keep the cost of rejected batches when comparing two ticket desks.",content:`<p>Run <strong>php examples/yield-ledger.php</strong> from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.</p>
 <p>Desk A spends 300 cents twice. Only the second batch yields five valid tickets. Desk B spends 800 cents for ten. Desk C never produces a usable ticket.</p>
 <pre><code>A 120.00 cents
 B 80.00 cents

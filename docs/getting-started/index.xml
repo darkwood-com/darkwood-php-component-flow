@@ -363,7 +363,29 @@ whose other tracks already appeared in training.&lt;/p&gt;</description></item><
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;php examples/slot-costs.php
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;BA: 5 credits
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;AB: 10 credits
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The first stage prices each complete schedule. The next sorts the totals. The last prints the ranking. Change the evening price of B to 4 to make both schedules cost 5. At 3, AB wins.&lt;/p&gt;</description></item><item><title>Topic Bridges</title><link>https://flow.darkwood.com/docs/getting-started/topic-bridges/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/topic-bridges/</guid><description>&lt;p&gt;Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The first stage prices each complete schedule. The next sorts the totals. The last prints the ranking. Change the evening price of B to 4 to make both schedules cost 5. At 3, AB wins.&lt;/p&gt;</description></item><item><title>Slot Waste</title><link>https://flow.darkwood.com/docs/getting-started/slot-waste/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/slot-waste/</guid><description>&lt;p&gt;Run &lt;strong&gt;php examples/slot-waste.php&lt;/strong&gt; in Flow. Each pair is padded to the longer sequence. The first stage measures the length difference in each pair. The second adds the two gaps.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Input lengths&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Empty slots&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Total slots&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;2, 9, 3, 8&lt;/td&gt;
+&lt;td style="text-align: right"&gt;7 + 5 = 12&lt;/td&gt;
+&lt;td style="text-align: right"&gt;34&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2, 3, 8, 9&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1 + 1 = 2&lt;/td&gt;
+&lt;td style="text-align: right"&gt;24&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Try four equal lengths. Both schedules now have zero padding. Measure wait time independently if requests arrive one by one.&lt;/p&gt;</description></item><item><title>Topic Bridges</title><link>https://flow.darkwood.com/docs/getting-started/topic-bridges/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/topic-bridges/</guid><description>&lt;p&gt;Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;php examples/topic-bridges.php
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;php examples/topic-bridges.php php
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The first run lists three choices. Uniflow shares PHP with the starting card but has no topic in common with Slide. Ignoring PHP removes all three routes. This only rules out two-hop routes among the candidates. Use the &lt;a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day14"&gt;full graph traversal&lt;/a&gt; to check longer paths.&lt;/p&gt;</description></item><item><title>Yield Ledger</title><link>https://flow.darkwood.com/docs/getting-started/yield-ledger/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/yield-ledger/</guid><description>&lt;p&gt;Run &lt;strong&gt;php examples/yield-ledger.php&lt;/strong&gt; from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.&lt;/p&gt;
