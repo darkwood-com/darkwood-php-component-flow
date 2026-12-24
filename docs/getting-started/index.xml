@@ -348,7 +348,30 @@ whose other tracks already appeared in training.&lt;/p&gt;</description></item><
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;php examples/rank-gallery-routes.php
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;South: 9 steps
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;North: 16 steps
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The north door is closer to the entrance. The south route still wins because its remaining leg is shorter. This example compares two known routes using original data.&lt;/p&gt;</description></item><item><title>Receipt Replay</title><link>https://flow.darkwood.com/docs/getting-started/receipt-replay/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/receipt-replay/</guid><description>&lt;p&gt;Five jobs arrive for edition 13. Two request the same French blog post. The English post has no receipt. The German request was explicitly rejected. The French feed has never been sent.&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The north door is closer to the entrance. The south route still wins because its remaining leg is shorter. This example compares two known routes using original data.&lt;/p&gt;</description></item><item><title>Receipt Frontier</title><link>https://flow.darkwood.com/docs/getting-started/receipt-frontier/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/receipt-frontier/</guid><description>&lt;p&gt;Run &lt;strong&gt;php examples/receipt-frontier.php&lt;/strong&gt; from the Flow component. The manifest contains sheets 41, 42, 43 and 47. The first stage removes jobs with receipts. The second reports the earliest remaining sheet in manifest order.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Receipts&lt;/th&gt;
+&lt;th&gt;Inspection&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;43, 41, 43&lt;/td&gt;
+&lt;td&gt;42&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;43, 41, 42&lt;/td&gt;
+&lt;td&gt;47&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;43, 41, 42, 47&lt;/td&gt;
+&lt;td&gt;Order complete&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;A missing receipt calls for checking the press ledger before a reprint. The duplicate 43 gives no information about 42. Sheets 44 to 46 belong to a different order.&lt;/p&gt;</description></item><item><title>Receipt Replay</title><link>https://flow.darkwood.com/docs/getting-started/receipt-replay/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/receipt-replay/</guid><description>&lt;p&gt;Five jobs arrive for edition 13. Two request the same French blog post. The English post has no receipt. The German request was explicitly rejected. The French feed has never been sent.&lt;/p&gt;
 &lt;p&gt;Run from the Flow component root.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;php examples/receipt-replay.php
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;skip blog:fr

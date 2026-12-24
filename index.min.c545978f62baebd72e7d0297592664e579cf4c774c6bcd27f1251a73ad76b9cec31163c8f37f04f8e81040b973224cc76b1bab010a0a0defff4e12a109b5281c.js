@@ -943,7 +943,31 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 </span></span><span style="display:flex;"><span>North: 16 steps
 </span></span></code></pre></div><p>The north door is closer to the entrance. The south route still wins because its remaining leg is shorter. This example compares two known routes using original data.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/rank-gallery-routes.php">Open the PHP source</a>.</p>
-`}).add({id:40,href:"https://flow.darkwood.com/docs/getting-started/receipt-replay/",title:"Receipt Replay",description:"Plan a safe retry after a missing delivery receipt.",content:`<p>Five jobs arrive for edition 13. Two request the same French blog post. The English post has no receipt. The German request was explicitly rejected. The French feed has never been sent.</p>
+`}).add({id:40,href:"https://flow.darkwood.com/docs/getting-started/receipt-frontier/",title:"Receipt Frontier",description:"Find the first sheet that needs inspection after a printer loses contact.",content:`<p>Run <strong>php examples/receipt-frontier.php</strong> from the Flow component. The manifest contains sheets 41, 42, 43 and 47. The first stage removes jobs with receipts. The second reports the earliest remaining sheet in manifest order.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Receipts</th>
+					<th>Inspection</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>43, 41, 43</td>
+					<td>42</td>
+			</tr>
+			<tr>
+					<td>43, 41, 42</td>
+					<td>47</td>
+			</tr>
+			<tr>
+					<td>43, 41, 42, 47</td>
+					<td>Order complete</td>
+			</tr>
+	</tbody>
+</table>
+<p>A missing receipt calls for checking the press ledger before a reprint. The duplicate 43 gives no information about 42. Sheets 44 to 46 belong to a different order.</p>
+`}).add({id:41,href:"https://flow.darkwood.com/docs/getting-started/receipt-replay/",title:"Receipt Replay",description:"Plan a safe retry after a missing delivery receipt.",content:`<p>Five jobs arrive for edition 13. Two request the same French blog post. The English post has no receipt. The German request was explicitly rejected. The French feed has never been sent.</p>
 <p>Run from the Flow component root.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>php examples/receipt-replay.php
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>skip blog:fr
@@ -953,21 +977,21 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 </span></span></code></pre></div><p>The first stage removes identical requests within this batch. The second consults a simulated ledger. The last prints a plan without sending anything. Change the English receipt to <code>published</code> and rerun. Only its decision changes.</p>
 <p>Here the entire batch shares one edition and account. Include both in the key when mixing batches. In production, reserve the key atomically before delivery and persist the result across restarts.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/receipt-replay.php">Open the PHP source</a></p>
-`}).add({id:41,href:"https://flow.darkwood.com/docs/getting-started/route-audit/",title:"Route Audit",description:"Compare elapsed minutes across three simulated delivery traces.",content:`<p>Run <code>php examples/route-audit.php</code> in the Flow component. Each row lists the minutes spent on six consecutive links in the <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day18">winter market network</a>. These are fictional timings.</p>
+`}).add({id:42,href:"https://flow.darkwood.com/docs/getting-started/route-audit/",title:"Route Audit",description:"Compare elapsed minutes across three simulated delivery traces.",content:`<p>Run <code>php examples/route-audit.php</code> in the Flow component. Each row lists the minutes spent on six consecutive links in the <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day18">winter market network</a>. These are fictional timings.</p>
 <p>The first stage sums each trace. The second keeps the labels while sorting by arrival time and subtracts the best time. The last stage prints the delay.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Review + RSS: 14 min (+0)
 </span></span><span style="display:flex;"><span>Review + digest: 16 min (+2)
 </span></span><span style="display:flex;"><span>Preview + RSS: 21 min (+7)
 </span></span></code></pre></div><p>Try changing the last entry of the first array from 2 to 4. Only that trace changes. This compares recorded trips. To simulate a shared link failure across all possible routes, use the network solver linked above.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/route-audit.php">Read the PHP pipeline</a></p>
-`}).add({id:42,href:"https://flow.darkwood.com/docs/getting-started/slot-costs/",title:"Slot Costs",description:"Compare the full cost of two possible schedules in PHP.",content:`<p>Two fictional jobs share one morning and one evening slot. A costs 1 credit in the morning or 3 in the evening. B costs 2 or 9. Both orders are allowed.</p>
+`}).add({id:43,href:"https://flow.darkwood.com/docs/getting-started/slot-costs/",title:"Slot Costs",description:"Compare the full cost of two possible schedules in PHP.",content:`<p>Two fictional jobs share one morning and one evening slot. A costs 1 credit in the morning or 3 in the evening. B costs 2 or 9. Both orders are allowed.</p>
 <p>Run from the Flow component root.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>php examples/slot-costs.php
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BA: 5 credits
 </span></span><span style="display:flex;"><span>AB: 10 credits
 </span></span></code></pre></div><p>The first stage prices each complete schedule. The next sorts the totals. The last prints the ranking. Change the evening price of B to 4 to make both schedules cost 5. At 3, AB wins.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/slot-costs.php">Read the PHP example</a> or <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day15">try the full 24-edition challenge</a>.</p>
-`}).add({id:43,href:"https://flow.darkwood.com/docs/getting-started/slot-waste/",title:"Slot Waste",description:"Find padding slots in two different schedules for four token sequences.",content:`<p>Run <strong>php examples/slot-waste.php</strong> in Flow. Each pair is padded to the longer sequence. The first stage measures the length difference in each pair. The second adds the two gaps.</p>
+`}).add({id:44,href:"https://flow.darkwood.com/docs/getting-started/slot-waste/",title:"Slot Waste",description:"Find padding slots in two different schedules for four token sequences.",content:`<p>Run <strong>php examples/slot-waste.php</strong> in Flow. Each pair is padded to the longer sequence. The first stage measures the length difference in each pair. The second adds the two gaps.</p>
 <table>
 	<thead>
 			<tr>
@@ -990,12 +1014,12 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>Try four equal lengths. Both schedules now have zero padding. Measure wait time independently if requests arrive one by one.</p>
-`}).add({id:44,href:"https://flow.darkwood.com/docs/getting-started/topic-bridges/",title:"Topic Bridges",description:"Find intermediate cards by intersecting topics in PHP.",content:`<p>Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.</p>
+`}).add({id:45,href:"https://flow.darkwood.com/docs/getting-started/topic-bridges/",title:"Topic Bridges",description:"Find intermediate cards by intersecting topics in PHP.",content:`<p>Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>php examples/topic-bridges.php
 </span></span><span style="display:flex;"><span>php examples/topic-bridges.php php
 </span></span></code></pre></div><p>The first run lists three choices. Uniflow shares PHP with the starting card but has no topic in common with Slide. Ignoring PHP removes all three routes. This only rules out two-hop routes among the candidates. Use the <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day14">full graph traversal</a> to check longer paths.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/topic-bridges.php">Open the PHP example</a></p>
-`}).add({id:45,href:"https://flow.darkwood.com/docs/getting-started/yield-ledger/",title:"Yield Ledger",description:"Keep the cost of rejected batches when comparing two ticket desks.",content:`<p>Run <strong>php examples/yield-ledger.php</strong> from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.</p>
+`}).add({id:46,href:"https://flow.darkwood.com/docs/getting-started/yield-ledger/",title:"Yield Ledger",description:"Keep the cost of rejected batches when comparing two ticket desks.",content:`<p>Run <strong>php examples/yield-ledger.php</strong> from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.</p>
 <p>Desk A spends 300 cents twice. Only the second batch yields five valid tickets. Desk B spends 800 cents for ten. Desk C never produces a usable ticket.</p>
 <pre><code>A 120.00 cents
 B 80.00 cents
