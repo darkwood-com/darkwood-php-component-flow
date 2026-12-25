@@ -412,7 +412,29 @@ whose other tracks already appeared in training.&lt;/p&gt;</description></item><
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Try four equal lengths. Both schedules now have zero padding. Measure wait time independently if requests arrive one by one.&lt;/p&gt;</description></item><item><title>Topic Bridges</title><link>https://flow.darkwood.com/docs/getting-started/topic-bridges/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/topic-bridges/</guid><description>&lt;p&gt;Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.&lt;/p&gt;
+&lt;p&gt;Try four equal lengths. Both schedules now have zero padding. Measure wait time independently if requests arrive one by one.&lt;/p&gt;</description></item><item><title>Spill Path</title><link>https://flow.darkwood.com/docs/getting-started/spill-path/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/spill-path/</guid><description>&lt;p&gt;Run &lt;strong&gt;php examples/spill-path.php&lt;/strong&gt; in the Flow component. Each input names a changed layer. The first stage follows arrows from ingredients to consumers and records the shortest distance in edges. The second prints each affected layer once.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Change&lt;/th&gt;
+&lt;th&gt;One hop&lt;/th&gt;
+&lt;th&gt;Two hops&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;pine&lt;/td&gt;
+&lt;td&gt;shore, reflection&lt;/td&gt;
+&lt;td&gt;card&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;sky&lt;/td&gt;
+&lt;td&gt;shore&lt;/td&gt;
+&lt;td&gt;card&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;A sky edit leaves the water texture intact in this model because the reflection uses only the trees. Extend the example by adding reflection to the sky list and compare the two runs. A hop count helps explain impact. A build still has to wait for every required input.&lt;/p&gt;</description></item><item><title>Topic Bridges</title><link>https://flow.darkwood.com/docs/getting-started/topic-bridges/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/topic-bridges/</guid><description>&lt;p&gt;Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;php examples/topic-bridges.php
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;php examples/topic-bridges.php php
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The first run lists three choices. Uniflow shares PHP with the starting card but has no topic in common with Slide. Ignoring PHP removes all three routes. This only rules out two-hop routes among the candidates. Use the &lt;a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day14"&gt;full graph traversal&lt;/a&gt; to check longer paths.&lt;/p&gt;</description></item><item><title>Yield Ledger</title><link>https://flow.darkwood.com/docs/getting-started/yield-ledger/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/yield-ledger/</guid><description>&lt;p&gt;Run &lt;strong&gt;php examples/yield-ledger.php&lt;/strong&gt; from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.&lt;/p&gt;

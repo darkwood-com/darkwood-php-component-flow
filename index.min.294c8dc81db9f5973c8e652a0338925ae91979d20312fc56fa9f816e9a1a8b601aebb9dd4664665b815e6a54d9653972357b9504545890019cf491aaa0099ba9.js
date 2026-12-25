@@ -1017,12 +1017,35 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>Try four equal lengths. Both schedules now have zero padding. Measure wait time independently if requests arrive one by one.</p>
-`}).add({id:46,href:"https://flow.darkwood.com/docs/getting-started/topic-bridges/",title:"Topic Bridges",description:"Find intermediate cards by intersecting topics in PHP.",content:`<p>Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.</p>
+`}).add({id:46,href:"https://flow.darkwood.com/docs/getting-started/spill-path/",title:"Spill Path",description:"Measure the distance from a changed layer to its dependants.",content:`<p>Run <strong>php examples/spill-path.php</strong> in the Flow component. Each input names a changed layer. The first stage follows arrows from ingredients to consumers and records the shortest distance in edges. The second prints each affected layer once.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Change</th>
+					<th>One hop</th>
+					<th>Two hops</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>pine</td>
+					<td>shore, reflection</td>
+					<td>card</td>
+			</tr>
+			<tr>
+					<td>sky</td>
+					<td>shore</td>
+					<td>card</td>
+			</tr>
+	</tbody>
+</table>
+<p>A sky edit leaves the water texture intact in this model because the reflection uses only the trees. Extend the example by adding reflection to the sky list and compare the two runs. A hop count helps explain impact. A build still has to wait for every required input.</p>
+`}).add({id:47,href:"https://flow.darkwood.com/docs/getting-started/topic-bridges/",title:"Topic Bridges",description:"Find intermediate cards by intersecting topics in PHP.",content:`<p>Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>php examples/topic-bridges.php
 </span></span><span style="display:flex;"><span>php examples/topic-bridges.php php
 </span></span></code></pre></div><p>The first run lists three choices. Uniflow shares PHP with the starting card but has no topic in common with Slide. Ignoring PHP removes all three routes. This only rules out two-hop routes among the candidates. Use the <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day14">full graph traversal</a> to check longer paths.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/topic-bridges.php">Open the PHP example</a></p>
-`}).add({id:47,href:"https://flow.darkwood.com/docs/getting-started/yield-ledger/",title:"Yield Ledger",description:"Keep the cost of rejected batches when comparing two ticket desks.",content:`<p>Run <strong>php examples/yield-ledger.php</strong> from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.</p>
+`}).add({id:48,href:"https://flow.darkwood.com/docs/getting-started/yield-ledger/",title:"Yield Ledger",description:"Keep the cost of rejected batches when comparing two ticket desks.",content:`<p>Run <strong>php examples/yield-ledger.php</strong> from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.</p>
 <p>Desk A spends 300 cents twice. Only the second batch yields five valid tickets. Desk B spends 800 cents for ten. Desk C never produces a usable ticket.</p>
 <pre><code>A 120.00 cents
 B 80.00 cents
