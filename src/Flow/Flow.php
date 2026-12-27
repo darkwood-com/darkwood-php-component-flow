@@ -10,20 +10,36 @@ use Flow\AsyncHandlerInterface;
 use Flow\Driver\FiberDriver;
 use Flow\DriverInterface;
 use Flow\Event;
+use Flow\Event\PoolEvent;
 use Flow\Event\PopEvent;
 use Flow\Event\PushEvent;
+use Flow\Exception\IncompleteRunException;
+use Flow\Exception\LogicException;
 use Flow\Exception\RuntimeException;
+use Flow\Exception\UnhandledErrorsException;
 use Flow\ExceptionInterface;
 use Flow\FlowFactory;
 use Flow\FlowInterface;
 use Flow\Internal\Dispatcher;
 use Flow\Ip;
 use Flow\IpStrategy\LinearIpStrategy;
-use Flow\IpStrategy\MaxIpStrategy;
 use Flow\IpStrategyInterface;
 use Flow\JobInterface;
+use ReflectionClass;
+use ReflectionNamedType;
+use ReflectionObject;
+use ReflectionProperty;
+use ReflectionType;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Throwable;
+use TypeError;
+use WeakMap;
+
+use function count;
+use function in_array;
+use function is_array;
+use function is_string;
+use function sprintf;
 
 /**
  * @template T1
@@ -33,6 +49,7 @@ use Throwable;
  */
 class Flow implements FlowInterface
 {
+    private const int KEPT_UNHANDLED_ERRORS = 20;
     /**
      * @var array<mixed>
      */
@@ -40,6 +57,28 @@ class Flow implements FlowInterface
         'fnFlows' => [],
         'dispatchers' => [],
     ];
+
+    /**
+     * Stage that first used each strategy layer, by object id: the guard costs one lookup per layer instead of a
+     * comparison with every earlier stage, which made building a pipeline quadratic (EXP-112).
+     *
+     * @var array<int, int>
+     */
+    private array $strategyOwners = [];
+
+    /**
+     * Stage that first used each event dispatcher, by object id (EXP-112).
+     *
+     * @var array<int, int>
+     */
+    private array $dispatcherOwners = [];
+
+    /**
+     * Non-static properties of each strategy class and its parents, reflected once per class (EXP-106).
+     *
+     * @var array<class-string, list<ReflectionProperty>>
+     */
+    private static array $strategyProperties = [];
 
     /**
      * @var Closure(T1): T2|JobInterface<T1,T2>
@@ -66,11 +105,39 @@ class Flow implements FlowInterface
     private ?Throwable $failure = null;
 
     /**
+     * @var list<array{stage: int, error: RuntimeException, cause: ?RuntimeException}>
+     */
+    private array $unhandledErrors = [];
+
+    private int $unhandledErrorCount = 0;
+
+    /**
+     * Stage whose job raised each error value; error values may travel through later stages.
+     *
+     * @var WeakMap<RuntimeException, int>
+     */
+    private WeakMap $errorOrigins;
+
+    /**
+     * For an error raised because a typed job received an error value (TypeError), the first error of the cascade.
+     *
+     * @var WeakMap<RuntimeException, RuntimeException>
+     */
+    private WeakMap $errorCauses;
+
+    /**
+     * @var null|Closure(RuntimeException, int, ?RuntimeException): void
+     */
+    private readonly ?Closure $onUnhandledError;
+
+    /**
      * @param Closure(T1): T2|JobInterface<T1,T2>                                          $job
      * @param null|Closure(ExceptionInterface): void|JobInterface<ExceptionInterface,void> $errorJob
      * @param null|IpStrategyInterface<T1>                                                 $ipStrategy
      * @param null|AsyncHandlerInterface<T1>                                               $asyncHandler
      * @param null|DriverInterface<T1,T2>                                                  $driver
+     * @param bool                                                                         $strict           await() throws UnhandledErrorsException when job errors reached the end of the flow without an errorJob
+     * @param null|Closure(RuntimeException, int, ?RuntimeException): void                 $onUnhandledError called with each such error, the index of the stage whose job raised it and, when a typed job rejected an earlier error value, that first error, as it happens
      */
     public function __construct(
         Closure|JobInterface $job,
@@ -79,7 +146,12 @@ class Flow implements FlowInterface
         ?EventDispatcherInterface $dispatcher = null,
         ?AsyncHandlerInterface $asyncHandler = null,
         ?DriverInterface $driver = null,
+        private readonly bool $strict = false,
+        ?Closure $onUnhandledError = null,
     ) {
+        $this->onUnhandledError = $onUnhandledError;
+        $this->errorOrigins = new WeakMap();
+        $this->errorCauses = new WeakMap();
         $this->job = $job;
         $this->errorJob = $errorJob;
         $this->stream['fnFlows'][] = [
@@ -91,7 +163,7 @@ class Flow implements FlowInterface
         $this->dispatcher->addSubscriber($this->ipStrategy);
         $this->dispatcher->addSubscriber($asyncHandler ?? new AsyncHandler());
         $this->stream['dispatchers'][] = $this->dispatcher;
-        $this->stream['releases'][] = $this->releaseIp(...);
+        $this->stream['strategies'][] = $this->ipStrategy;
         $this->stream['complete'] = $this->completeIp(...);
         $this->stream['failIp'] = $this->failIp(...);
         $this->stream['reportFailure'] = $this->reportFailure(...);
@@ -107,13 +179,47 @@ class Flow implements FlowInterface
     public function fn(array|Closure|FlowInterface|JobInterface $flow): FlowInterface
     {
         $flow = (new FlowFactory($this->driver))->createFlow($flow);
+        // A strategy or dispatcher keeps one queue: shared by two stages, each stage pulls the other's IPs,
+        // which crashed, hung or silently mixed data depending on the driver (EXP-043).
+        // Strategies wrapped by another one (MaxIpStrategy(2, $inner)) hold the queue too (EXP-044).
+        if ($this->strategyOwners === []) {
+            // The stages already present (the root, or a flow given to the constructor) are indexed on the first fn().
+            foreach ($this->stream['strategies'] as $stage => $strategy) {
+                foreach (self::strategyLayers($strategy) as $layer) {
+                    $this->strategyOwners[spl_object_id($layer)] ??= $stage;
+                }
+                $this->dispatcherOwners[spl_object_id($this->stream['dispatchers'][$stage])] ??= $stage;
+            }
+        }
+        $index = count($this->stream['strategies']);
+        $layers = self::strategyLayers($flow->ipStrategy);
+        $owner = null;
+        $shared = null;
+        foreach ($layers as $layer) {
+            $stage = $this->strategyOwners[spl_object_id($layer)] ?? null;
+            if ($stage !== null && ($owner === null || $stage < $owner)) {
+                $owner = $stage;
+                $shared = $layer;
+            }
+        }
+        if ($shared !== null) {
+            throw new LogicException(sprintf('Stage %d reuses the IP strategy %s of stage %d: give each stage its own instance.', $index, $shared::class, $owner));
+        }
+        $dispatcherOwner = $this->dispatcherOwners[spl_object_id($flow->dispatcher)] ?? null;
+        if ($dispatcherOwner !== null) {
+            throw new LogicException(sprintf('Stage %d reuses the event dispatcher of stage %d: give each stage its own instance.', $index, $dispatcherOwner));
+        }
+        foreach ($layers as $layer) {
+            $this->strategyOwners[spl_object_id($layer)] ??= $index;
+        }
+        $this->dispatcherOwners[spl_object_id($flow->dispatcher)] = $index;
 
         $this->stream['fnFlows'][] = [
             'job' => $flow->job,
             'errorJob' => $flow->errorJob,
         ];
         $this->stream['dispatchers'][] = $flow->dispatcher;
-        $this->stream['releases'][] = $flow->releaseIp(...);
+        $this->stream['strategies'][] = $flow->ipStrategy;
 
         return $this;
     }
@@ -126,12 +232,93 @@ class Flow implements FlowInterface
             $this->reportFailure($exception);
         }
 
+        if (!$this->failure instanceof Throwable) {
+            // A driver must drain every queue before returning; if it stopped early, say so instead of losing IPs.
+            $pending = 0;
+            foreach ($this->stream['dispatchers'] as $dispatcher) {
+                $pending += $dispatcher->dispatch(new PoolEvent(), Event::POOL)->size();
+            }
+            if ($pending > 0) {
+                $this->failure = new IncompleteRunException($pending);
+            }
+        }
+
+        $errors = $this->unhandledErrors;
+        $count = $this->unhandledErrorCount;
+        $this->unhandledErrors = [];
+        $this->unhandledErrorCount = 0;
+
         if ($this->failure instanceof Throwable) {
             $failure = $this->failure;
             $this->failure = null;
 
             throw $failure;
         }
+
+        if ($count > 0) {
+            throw new UnhandledErrorsException($errors, $count);
+        }
+    }
+
+    /**
+     * The strategy and every strategy it wraps, found in its properties.
+     *
+     * @param IpStrategyInterface<mixed> $strategy
+     *
+     * @return list<IpStrategyInterface<mixed>>
+     */
+    private static function strategyLayers(IpStrategyInterface $strategy): array
+    {
+        $layers = [];
+        $pending = [$strategy];
+        while (($layer = array_pop($pending)) !== null) {
+            if (in_array($layer, $layers, true)) {
+                continue;
+            }
+            $layers[] = $layer;
+            if (!isset(self::$strategyProperties[$layer::class])) {
+                $properties = [];
+                for ($class = new ReflectionObject($layer); $class !== false; $class = $class->getParentClass()) {
+                    foreach ($class->getProperties() as $property) {
+                        if (!$property->isStatic() && self::mayHoldStrategy($property->getType())) {
+                            $properties[] = $property;
+                        }
+                    }
+                }
+                self::$strategyProperties[$layer::class] = $properties;
+            }
+            foreach (self::$strategyProperties[$layer::class] as $property) {
+                if ($property->isInitialized($layer) && ($value = $property->getValue($layer)) instanceof IpStrategyInterface) {
+                    $pending[] = $value;
+                }
+            }
+        }
+
+        return $layers;
+    }
+
+    /**
+     * Whether a property of this type can hold a strategy. Only scalar built-in types, enumerations and final
+     * classes that are not strategies are ruled out: an interface or a class that can be extended may hold an
+     * object that is also a strategy (EXP-107). Unions and intersections are checked at run time.
+     */
+    private static function mayHoldStrategy(?ReflectionType $type): bool
+    {
+        if (!$type instanceof ReflectionNamedType) {
+            return true;
+        }
+        $name = $type->getName();
+        if ($type->isBuiltin()) {
+            return in_array($name, ['mixed', 'object'], true);
+        }
+        if (enum_exists($name)) {
+            return false;
+        }
+        if (!class_exists($name) || is_a($name, IpStrategyInterface::class, true)) {
+            return true;
+        }
+
+        return !(new ReflectionClass($name))->isFinal();
     }
 
     /**
@@ -139,12 +326,29 @@ class Flow implements FlowInterface
      */
     private function completeIp(int $index, Ip $ip, mixed $data): void
     {
+        if ($data instanceof RuntimeException && !isset($this->errorOrigins[$data])) {
+            // A step that rethrows the error value it received gets it wrapped again: keep the first stage.
+            $previous = $data->getPrevious();
+            $input = $ip->data;
+            if ($previous instanceof RuntimeException && isset($this->errorOrigins[$previous])) {
+                $this->errorOrigins[$data] = $this->errorOrigins[$previous];
+            } elseif ($previous instanceof TypeError && $input instanceof RuntimeException && isset($this->errorOrigins[$input])) {
+                // A typed job rejected the error value it received: report the error that started the cascade.
+                $this->errorOrigins[$data] = $this->errorOrigins[$input];
+                $this->errorCauses[$data] = $this->errorCauses[$input] ?? $input;
+            } else {
+                $this->errorOrigins[$data] = $index;
+            }
+        }
+
         if (!$this->failure instanceof Throwable) {
             try {
                 if ($data instanceof RuntimeException && $this->stream['fnFlows'][$index]['errorJob'] !== null) {
                     $this->stream['fnFlows'][$index]['errorJob']($data);
                 } elseif (isset($this->stream['fnFlows'][$index + 1])) {
                     $this->stream['dispatchers'][$index + 1]->dispatch(new PushEvent(new Ip($data)), Event::PUSH);
+                } elseif ($data instanceof RuntimeException) {
+                    $this->unhandledError($this->errorOrigins[$data], $data, $this->errorCauses[$data] ?? null);
                 }
             } catch (Throwable $exception) {
                 $this->reportFailure($exception);
@@ -168,23 +372,50 @@ class Flow implements FlowInterface
      */
     private function finishIp(int $index, Ip $ip): void
     {
+        $event = new PopEvent($ip);
+
         try {
-            ($this->stream['releases'][$index])();
+            $this->stream['dispatchers'][$index]->dispatch($event, Event::POP);
         } catch (Throwable $exception) {
             $this->reportFailure($exception);
+            // A listener failed, possibly before the strategy saw POP: deliver it to the strategy
+            // so its slot is freed. Strategies ignore an IP they have already released.
+            $this->redeliverPop($this->stream['strategies'][$index], $event);
+        }
+    }
+
+    /**
+     * @param IpStrategyInterface<mixed> $strategy
+     * @param PopEvent<mixed>            $event
+     */
+    private function redeliverPop(IpStrategyInterface $strategy, PopEvent $event): void
+    {
+        $listener = $strategy::getSubscribedEvents()[Event::POP] ?? null;
+        $method = is_array($listener) ? $listener[0] : $listener;
+        if (!is_string($method)) {
+            return;
         }
 
         try {
-            $this->stream['dispatchers'][$index]->dispatch(new PopEvent($ip), Event::POP);
+            $strategy->{$method}($event);
         } catch (Throwable $exception) {
             $this->reportFailure($exception);
         }
     }
 
-    private function releaseIp(): void
+    private function unhandledError(int $stage, RuntimeException $error, ?RuntimeException $cause): void
     {
-        if ($this->ipStrategy instanceof MaxIpStrategy) {
-            $this->ipStrategy->release();
+        if ($this->onUnhandledError instanceof Closure) {
+            ($this->onUnhandledError)($error, $stage, $cause);
+        }
+
+        if (!$this->strict) {
+            return;
+        }
+
+        $this->unhandledErrorCount++;
+        if (count($this->unhandledErrors) < self::KEPT_UNHANDLED_ERRORS) {
+            $this->unhandledErrors[] = ['stage' => $stage, 'error' => $error, 'cause' => $cause];
         }
     }
 

@@ -10,6 +10,24 @@ Darkwood Flow is a PHP library for composing and running asynchronous pipelines.
 
 [Flow documentation](https://flow.darkwood.com/) · [Uniflow workflow automation](https://uniflow.io/)
 
+## Why Flow
+
+Use Flow when an existing PHP application waits on many independent operations and must not start more than a fixed number at once. Flow overlaps the waits, enforces the limit and delivers each result once, without rewriting the application or adding a runtime dependency.
+
+    php examples/bounded-concurrency.php
+
+The example and `BurstIpStrategy` require `dev-main`; they are not in v8.2.2. The script runs 24 cooperative 5 ms waits one by one, then through Flow with four active jobs, and fails if a result is missing or duplicated or if the limit is exceeded. On one Apple M1 run it printed 164.68 ms sequentially and 30.51 ms with Flow. Compare the two lines of your own run rather than these numbers.
+
+Flow guarantees ordering of admission, the active-job limit and single delivery of each result inside one PHP process. It does not make external side effects idempotent: a payment, an email or a remote write still needs its own idempotency key. Measure before attributing a gain. In Flow's own campaign the largest speed-up came from counting pending inputs, not from moving work to Rust or Go. See [the benchmarks](benchmarks/README.md).
+
+## Get started with an agent
+
+Give your coding agent the [Flow skill](skills/flow/SKILL.md) and this prompt:
+
+> Read the Flow skill. Check my PHP and darkwood/flow versions. Build a minimal compatible pipeline, run it and show the expected and actual output. Ask before changing dependencies.
+
+For work on Flow itself, see [AGENTS.md](AGENTS.md).
+
 ## Installation
 
 The last coordinated release is v8.2.2. For the stable release use:
@@ -122,7 +140,10 @@ $flow->await(); // LOW
 ## Native stream polling
 
 Use `new Flow\Driver\PollDriver()` for cooperative generator jobs that yield
-`waitReadable()`, `waitWritable()` or `waitDelay()`. PHP selects the native
+`waitReadable()`, `waitWritable()` or `waitDelay()`. These drivers run a job that returns a
+`Generator` and pass its return value to the next step; `FiberDriver`, `AmpDriver`
+and `ReactDriver` pass the `Generator` object itself, so such a pipeline is not
+portable between the two kinds of driver. PHP selects the native
 backend by default. Wait timeouts are expressed in seconds and return `false`
 on expiry. Flow uses a monotonic clock and passes a `Time\Duration` to PHP's
 polling API. Periodic callbacks use seconds, including fractional intervals. Jobs own their streams and perform non-blocking reads and writes.
@@ -143,10 +164,67 @@ as infrastructure exceptions. Jobs can opt into `StreamErrorMode::Exception`
 on streams they own. Their resulting `StreamException` is preserved as the
 previous exception in Flow's job error value.
 
+A job error value that reaches the end of the last step without an `errorJob`
+is dropped by default. To notice it, pass options to the factory (they are
+opt-in; `dev-main` only):
+
+```php
+use Flow\Exception\RuntimeException;
+use Flow\Exception\UnhandledErrorsException;
+use Flow\FlowFactory;
+use Flow\Ip;
+
+$flow = (new FlowFactory())->create(static function () {
+    yield static function (int $n): int {
+        if ($n === 2) {
+            throw new DomainException('two is not allowed');
+        }
+
+        return $n;
+    };
+}, [
+    'strict' => true,
+    'onUnhandledError' => static function (RuntimeException $error, int $stage): void {
+        // log it; $stage is the index of the step whose job raised it
+    },
+]);
+
+foreach ([1, 2, 3] as $n) {
+    $flow(new Ip($n));
+}
+
+try {
+    $flow->await();
+} catch (UnhandledErrorsException $e) {
+    echo $e->getTotal(); // displays "1"
+}
+```
+
+- `onUnhandledError` is called as each such error happens and keeps nothing,
+  so it suits long-running flows.
+- With `strict`, `await()` lets every queued IP finish, then throws
+  `UnhandledErrorsException` with the total and the first 20 errors. Results
+  already produced are kept. Errors consumed by an `errorJob` are not counted.
+- An infrastructure failure is thrown instead when both happen.
+- An error value that a later step turns into something else (for example an
+  untyped step that ignores it) is no longer an error and is not reported. A
+  typed step that receives an error value raises a `TypeError`; the report then
+  gives the error that started the cascade as `cause`, with its stage
+  (`onUnhandledError` receives it as a third argument).
+
+In every mode, `await()` throws `IncompleteRunException` if the driver returns
+while IPs are still queued, instead of returning as if the run had finished.
+This happens when a job awaits a nested flow on the same global event loop
+(the React or Amp loop); give the nested flow a `FiberDriver` or its own loop.
+
 ## Examples
 
 A working script is available in the bundled `examples` directory
 
+- Bounded concurrency with checked guarantees · `php examples/bounded-concurrency.php`
+- Measure strategies and capacities on a workload, then recommend one (prototype) · `php examples/flow-plan.php --wait=5 --cpu=0`
+- Check that step types fit together before running a pipeline (prototype) · `php examples/flow-check.php`
+- Follow each input through queued, admitted and finished, and catch impossible transitions (prototype) · `php examples/lifecycle-check.php`
 - Native closures with placeholders · `php examples/flow-partial-application.php`
 - Inventory aggregation and ranking · `php examples/inventory-intelligence.php`
 - Periodic greenhouse telemetry · `php examples/periodic-signal-processing.php`
@@ -179,7 +257,10 @@ nix --extra-experimental-features 'nix-command flakes' develop \
   --arg withOpenSwoole true
 composer install
 phpunit -c tools/phpunit/phpunit.dist.xml
+php tools/check-readme-examples.php
 ```
+
+The last command runs every complete PHP example of this README and fails if one exits with an error or misses its documented output. The PHPUnit suite runs it too, with the self-checking examples, in `tests/Examples/ExecutableDocumentationTest.php`.
 
 With Castor already available, use `composer env -- --with-open-swoole`.
 The OpenSwoole extension is optional for users of other drivers. An extracted
