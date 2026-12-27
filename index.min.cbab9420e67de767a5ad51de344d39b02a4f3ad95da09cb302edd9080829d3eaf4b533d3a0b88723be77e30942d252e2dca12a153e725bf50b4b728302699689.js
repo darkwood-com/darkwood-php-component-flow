@@ -105,7 +105,44 @@ exceptions. This behavior is preserved for backward compatibility.</p>
 <h2 id="flowdecorator">FlowDecorator</h2>
 <p>This is useful for implementing the <a href="https://en.wikipedia.org/wiki/Decorator_pattern">decorator design pattern</a>.</p>
 <h2 id="transportflow">TransportFlow</h2>
-<p>TransportFlow will interact with Flow with Producer and Sender.</p>
+<p>TransportFlow reads envelopes from a Symfony Messenger receiver, runs each one through the decorated flow, sends the result to a sender, then acknowledges it on the receiver. <code>pull($interval)</code> calls <code>get()</code> once per tick, so it reads the receiver&rsquo;s default batch size (one envelope for <code>InMemoryTransport</code> and Doctrine) every <code>$interval</code> seconds: at most one message per second with <code>pull(1)</code>, however fast the decorated flow is. <code>pull($interval, $batch)</code> reads on each tick until <code>$batch</code> envelopes are in flight (received, not yet acknowledged or rejected), which allows up to <code>$batch</code> messages per interval; it also bounds how many unacknowledged envelopes the process holds. An envelope still in flight is never emitted again, even if the receiver returns it again before it is acknowledged (as <code>InMemoryTransport</code> does).</p>
+<p>If the worker process dies, the envelopes it held in flight come back only after the receiver&rsquo;s redelivery delay (<code>redeliver_timeout</code> for Doctrine, 3600 seconds by default) and are processed again; an envelope that was sent but not yet acknowledged reaches the sender a second time. A larger <code>$batch</code> therefore means more envelopes delayed and processed again after a crash: with Doctrine on SQLite, killing the worker during a job left 1 envelope to redo by default, 4 with <code>pull(1, 4)</code> and 12 with <code>pull(1, 12)</code>, none lost.</p>
+<p>What happens to an envelope, measured with an instrumented transport (<code>dev-main</code>):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Situation</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Everything succeeds</td>
+					<td>sent, then acked</td>
+			</tr>
+			<tr>
+					<td><code>send()</code> throws an <code>Exception</code></td>
+					<td>rejected without being sent: <strong>the message is dropped</strong> (no retry, no failure transport)</td>
+			</tr>
+			<tr>
+					<td><code>send()</code> throws an <code>Error</code></td>
+					<td>neither acked nor rejected: stays in flight until the transport redelivers it</td>
+			</tr>
+			<tr>
+					<td><code>ack()</code> throws after a successful send</td>
+					<td>rejected; the target already has the message</td>
+			</tr>
+			<tr>
+					<td><code>ack()</code> and <code>reject()</code> both throw</td>
+					<td>stays in flight: a transport that redelivers it will <strong>send it twice</strong></td>
+			</tr>
+			<tr>
+					<td>A step of the decorated flow fails</td>
+					<td>neither acked nor rejected: stays in flight; the step&rsquo;s error is kept as the cause</td>
+			</tr>
+	</tbody>
+</table>
+<p>Delivery is at least once at best, never exactly once. Make the target idempotent (the source stamps are copied to the sent envelope, so a stable id can be used to deduplicate). Pass <code>strict: true</code> to the decorated <code>Flow</code> so that <code>await()</code> reports envelopes left in flight by a failure.</p>
 <h2 id="yflow">YFlow</h2>
 <p>YFlow use YCombinator to provide recursion.</p>
 <h2 id="lambdaflow">LambdaFlow</h2>
