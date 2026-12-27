@@ -122,27 +122,29 @@ exceptions. This behavior is preserved for backward compatibility.</p>
 			</tr>
 			<tr>
 					<td><code>send()</code> throws an <code>Exception</code></td>
-					<td>rejected without being sent: <strong>the message is dropped</strong> (no retry, no failure transport)</td>
+					<td>attempt rejection and report the failure. Delivery may have happened.</td>
 			</tr>
 			<tr>
 					<td><code>send()</code> throws an <code>Error</code></td>
-					<td>neither acked nor rejected: stays in flight until the transport redelivers it</td>
+					<td>propagate without acknowledging or rejecting</td>
 			</tr>
 			<tr>
-					<td><code>ack()</code> throws after a successful send</td>
-					<td>rejected; the target already has the message</td>
+					<td><code>ack()</code> throws an <code>Exception</code></td>
+					<td>attempt rejection after sending. The target may receive a duplicate.</td>
 			</tr>
 			<tr>
-					<td><code>ack()</code> and <code>reject()</code> both throw</td>
-					<td>stays in flight: a transport that redelivers it will <strong>send it twice</strong></td>
+					<td>Rejection also fails</td>
+					<td>report the rejection with the first failure as its cause</td>
 			</tr>
 			<tr>
-					<td>A step of the decorated flow fails</td>
-					<td>neither acked nor rejected: stays in flight; the step&rsquo;s error is kept as the cause</td>
+					<td>Decorated step fails</td>
+					<td>no acknowledgement or rejection by this stage</td>
 			</tr>
 	</tbody>
 </table>
-<p>Delivery is at least once at best, never exactly once. Make the target idempotent (the source stamps are copied to the sent envelope, so a stable id can be used to deduplicate). Pass <code>strict: true</code> to the decorated <code>Flow</code> so that <code>await()</code> reports envelopes left in flight by a failure.</p>
+<p>These failure rules describe dev-main. Use <code>strict: true</code> to observe failures from <code>await()</code>, including a failed send followed by successful rejection. With a concrete Flow, an abandoned submission clears its own local tracking token. Third-party wrappers may lack terminal notifications. A local cleanup cannot settle a broker delivery. Rejection can discard a message and redelivery can repeat a side effect. Use a durable business key for idempotency.</p>
+<h2 id="admission-on-dev-main">Admission on dev-main</h2>
+<p>Max and Burst account for submissions, including concurrent uses of the same Ip. A reservation belongs to one admission. Interrupted pulls and abandoned starts release it, as does completion even if a POP listener stops propagation. Do not rely on wrapper object identity, issue manual POPs or assume rollback requeues an input. Record failures before explicitly retrying. Linear uses no capacity counter. Run the admission tests with the Fiber driver and repeat the seventh input on the same instance when adapting a driver.</p>
 <h2 id="yflow">YFlow</h2>
 <p>YFlow use YCombinator to provide recursion.</p>
 <h2 id="lambdaflow">LambdaFlow</h2>
