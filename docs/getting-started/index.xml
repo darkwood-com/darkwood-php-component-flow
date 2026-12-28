@@ -299,7 +299,32 @@ whose other tracks already appeared in training.&lt;/p&gt;</description></item><
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;{&amp;#34;state&amp;#34;:&lt;span style="color:#009c00"&gt;&amp;#34;mapped&amp;#34;&lt;/span&gt;,&amp;#34;label&amp;#34;:&lt;span style="color:#009c00"&gt;&amp;#34;Rose&amp;#34;&lt;/span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;{&amp;#34;state&amp;#34;:&lt;span style="color:#009c00"&gt;&amp;#34;null&amp;#34;&lt;/span&gt;,&amp;#34;label&amp;#34;:&lt;span style="color:#00f"&gt;null&lt;/span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;{&amp;#34;state&amp;#34;:&lt;span style="color:#009c00"&gt;&amp;#34;missing&amp;#34;&lt;/span&gt;}
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Frame Proof</title><link>https://flow.darkwood.com/docs/getting-started/frame-proof/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/frame-proof/</guid><description>&lt;p&gt;A photographer removes a streetlight from a photograph. The thumbnail still has its original number. Can the old export be used?&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Finish Line</title><link>https://flow.darkwood.com/docs/getting-started/finish-line/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/finish-line/</guid><description>&lt;p&gt;Run &lt;code&gt;php examples/finish-line.php&lt;/code&gt;. Each packet carries a car name, a winding delay and a travel time in seconds. The first stage adds the two durations, the second writes the arrival time.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Car&lt;/th&gt;
+&lt;th&gt;Delay&lt;/th&gt;
+&lt;th&gt;Travel&lt;/th&gt;
+&lt;th&gt;Arrival&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Blue&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;8&lt;/td&gt;
+&lt;td&gt;9&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Orange&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;7&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The order of printed packets is not the ranking. Compare their arrival values. Change the orange delay to five seconds to obtain a tie.&lt;/p&gt;</description></item><item><title>Frame Proof</title><link>https://flow.darkwood.com/docs/getting-started/frame-proof/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/frame-proof/</guid><description>&lt;p&gt;A photographer removes a streetlight from a photograph. The thumbnail still has its original number. Can the old export be used?&lt;/p&gt;
 &lt;p&gt;Run &lt;strong&gt;php examples/frame-proof.php&lt;/strong&gt; from the Flow component. The first stage fingerprints a revision and a width. The second compares that fingerprint with the one recorded after checking the last export.&lt;/p&gt;
 &lt;pre&gt;&lt;code&gt;041 keep
 042 render separately
