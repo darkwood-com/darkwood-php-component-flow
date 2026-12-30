@@ -1155,7 +1155,45 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 </span></span><span style="display:flex;"><span>php examples/topic-bridges.php php
 </span></span></code></pre></div><p>The first run lists three choices. Uniflow shares PHP with the starting card but has no topic in common with Slide. Ignoring PHP removes all three routes. This only rules out two-hop routes among the candidates. Use the <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day14">full graph traversal</a> to check longer paths.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/topic-bridges.php">Open the PHP example</a></p>
-`}).add({id:53,href:"https://flow.darkwood.com/docs/getting-started/yield-ledger/",title:"Yield Ledger",description:"Keep the cost of rejected batches when comparing two ticket desks.",content:`<p>Run <strong>php examples/yield-ledger.php</strong> from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.</p>
+`}).add({id:53,href:"https://flow.darkwood.com/docs/getting-started/vote-trace/",title:"Vote Trace",description:"Route conflicting verdicts to a review queue by case number.",content:`<p>Run <code>php examples/vote-trace.php</code>. Each packet holds a case number and two boolean decisions. The first stage compares the votes and the second prints the case number with the next action.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Case</th>
+					<th>Judge A</th>
+					<th>Judge B</th>
+					<th>Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1</td>
+					<td>yes</td>
+					<td>yes</td>
+					<td>agree</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>yes</td>
+					<td>no</td>
+					<td>review</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>no</td>
+					<td>yes</td>
+					<td>review</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>no</td>
+					<td>no</td>
+					<td>agree</td>
+			</tr>
+	</tbody>
+</table>
+<p>Both judges accept half of the cases. Agreement includes the joint rejection. Change the second ballot to match the first and compare the number of cases needing review. Agreement cannot establish accuracy without an independent decision.</p>
+`}).add({id:54,href:"https://flow.darkwood.com/docs/getting-started/yield-ledger/",title:"Yield Ledger",description:"Keep the cost of rejected batches when comparing two ticket desks.",content:`<p>Run <strong>php examples/yield-ledger.php</strong> from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.</p>
 <p>Desk A spends 300 cents twice. Only the second batch yields five valid tickets. Desk B spends 800 cents for ten. Desk C never produces a usable ticket.</p>
 <pre><code>A 120.00 cents
 B 80.00 cents
