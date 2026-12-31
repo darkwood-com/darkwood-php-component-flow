@@ -1150,12 +1150,45 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>A sky edit leaves the water texture intact in this model because the reflection uses only the trees. Extend the example by adding reflection to the sky list and compare the two runs. A hop count helps explain impact. A build still has to wait for every required input.</p>
-`}).add({id:52,href:"https://flow.darkwood.com/docs/getting-started/topic-bridges/",title:"Topic Bridges",description:"Find intermediate cards by intersecting topics in PHP.",content:`<p>Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.</p>
+`}).add({id:52,href:"https://flow.darkwood.com/docs/getting-started/stream-seal/",title:"Stream Seal",description:"Detect missing packets and unclosed streams before publishing.",content:`<p>Run <code>php examples/stream-seal.php</code> in the Flow component. The first stage checks an ordered batch. The second prints its status.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Events</th>
+					<th>Status</th>
+					<th>Decision</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1 2 3</td>
+					<td>pending</td>
+					<td>Keep a draft</td>
+			</tr>
+			<tr>
+					<td>1 2 3 end</td>
+					<td>complete</td>
+					<td>Release</td>
+			</tr>
+			<tr>
+					<td>1 3 end</td>
+					<td>invalid</td>
+					<td>Investigate the missing second packet</td>
+			</tr>
+			<tr>
+					<td>1 end 2</td>
+					<td>invalid</td>
+					<td>Investigate data after closure</td>
+			</tr>
+	</tbody>
+</table>
+<p>This example uses one-based sequence numbers and an explicit end event. A complete sequence says nothing about the factual accuracy of its contents. A real receiver also needs a timeout and a stable stream identifier.</p>
+`}).add({id:53,href:"https://flow.darkwood.com/docs/getting-started/topic-bridges/",title:"Topic Bridges",description:"Find intermediate cards by intersecting topics in PHP.",content:`<p>Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>php examples/topic-bridges.php
 </span></span><span style="display:flex;"><span>php examples/topic-bridges.php php
 </span></span></code></pre></div><p>The first run lists three choices. Uniflow shares PHP with the starting card but has no topic in common with Slide. Ignoring PHP removes all three routes. This only rules out two-hop routes among the candidates. Use the <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day14">full graph traversal</a> to check longer paths.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/topic-bridges.php">Open the PHP example</a></p>
-`}).add({id:53,href:"https://flow.darkwood.com/docs/getting-started/vote-trace/",title:"Vote Trace",description:"Route conflicting verdicts to a review queue by case number.",content:`<p>Run <code>php examples/vote-trace.php</code>. Each packet holds a case number and two boolean decisions. The first stage compares the votes and the second prints the case number with the next action.</p>
+`}).add({id:54,href:"https://flow.darkwood.com/docs/getting-started/vote-trace/",title:"Vote Trace",description:"Route conflicting verdicts to a review queue by case number.",content:`<p>Run <code>php examples/vote-trace.php</code>. Each packet holds a case number and two boolean decisions. The first stage compares the votes and the second prints the case number with the next action.</p>
 <table>
 	<thead>
 			<tr>
@@ -1193,7 +1226,7 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>Both judges accept half of the cases. Agreement includes the joint rejection. Change the second ballot to match the first and compare the number of cases needing review. Agreement cannot establish accuracy without an independent decision.</p>
-`}).add({id:54,href:"https://flow.darkwood.com/docs/getting-started/yield-ledger/",title:"Yield Ledger",description:"Keep the cost of rejected batches when comparing two ticket desks.",content:`<p>Run <strong>php examples/yield-ledger.php</strong> from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.</p>
+`}).add({id:55,href:"https://flow.darkwood.com/docs/getting-started/yield-ledger/",title:"Yield Ledger",description:"Keep the cost of rejected batches when comparing two ticket desks.",content:`<p>Run <strong>php examples/yield-ledger.php</strong> from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.</p>
 <p>Desk A spends 300 cents twice. Only the second batch yields five valid tickets. Desk B spends 800 cents for ten. Desk C never produces a usable ticket.</p>
 <pre><code>A 120.00 cents
 B 80.00 cents
