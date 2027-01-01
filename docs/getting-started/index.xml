@@ -431,7 +431,34 @@ whose other tracks already appeared in training.&lt;/p&gt;</description></item><
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;check blog:en
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;send blog:de
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;send feed:fr
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The first stage removes identical requests within this batch. The second consults a simulated ledger. The last prints a plan without sending anything. Change the English receipt to &lt;code&gt;published&lt;/code&gt; and rerun. Only its decision changes.&lt;/p&gt;</description></item><item><title>Route Audit</title><link>https://flow.darkwood.com/docs/getting-started/route-audit/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/route-audit/</guid><description>&lt;p&gt;Run &lt;code&gt;php examples/route-audit.php&lt;/code&gt; in the Flow component. Each row lists the minutes spent on six consecutive links in the &lt;a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day18"&gt;winter market network&lt;/a&gt;. These are fictional timings.&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The first stage removes identical requests within this batch. The second consults a simulated ledger. The last prints a plan without sending anything. Change the English receipt to &lt;code&gt;published&lt;/code&gt; and rerun. Only its decision changes.&lt;/p&gt;</description></item><item><title>Rim Distance</title><link>https://flow.darkwood.com/docs/getting-started/rim-distance/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/rim-distance/</guid><description>&lt;p&gt;Run &lt;code&gt;php examples/rim-distance.php&lt;/code&gt; in the Flow component. Each packet holds a horizontal offset, a vertical offset and a positive radius, in the same units. The first stage subtracts the radius from the length of the offset vector. The next prints the signed result.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Point&lt;/th&gt;
+&lt;th&gt;Radius&lt;/th&gt;
+&lt;th&gt;Output&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;(0, 2)&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;−3.00&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(3, 4)&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;+0.00&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;(0, 7)&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;+2.00&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The sign selects the side of the rim. Use the unrounded magnitude when testing a tolerance. For an annulus with half-width 0.25, accept both −0.25 and +0.25.&lt;/p&gt;</description></item><item><title>Route Audit</title><link>https://flow.darkwood.com/docs/getting-started/route-audit/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/route-audit/</guid><description>&lt;p&gt;Run &lt;code&gt;php examples/route-audit.php&lt;/code&gt; in the Flow component. Each row lists the minutes spent on six consecutive links in the &lt;a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day18"&gt;winter market network&lt;/a&gt;. These are fictional timings.&lt;/p&gt;
 &lt;p&gt;The first stage sums each trace. The second keeps the labels while sorting by arrival time and subtracts the best time. The last stage prints the delay.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Review + RSS: 14 min (+0)
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Review + digest: 16 min (+2)
