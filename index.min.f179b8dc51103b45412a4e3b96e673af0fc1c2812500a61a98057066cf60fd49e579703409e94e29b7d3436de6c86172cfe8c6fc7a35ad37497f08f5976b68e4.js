@@ -895,7 +895,39 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 </span></span><span style="display:flex;"><span>8 products: 76 points
 </span></span></code></pre></div><p>A 95% quality floor requires 78 whole points. Seven products fit, eight do not. The <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day19">challenge solver</a> then minimizes credits within the eligible group. This explains why the chosen plan scores 79 even though 81 is attainable.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/coverage-ceiling.php">Read the PHP pipeline</a></p>
-`}).add({id:30,href:"https://flow.darkwood.com/docs/getting-started/desk-guard/",title:"Desk Guard",description:"Detect the first repeated desk and document revision in a handoff trace.",content:`<p>Run <code>php examples/desk-guard.php</code>. Each packet is a complete trace. The first stage remembers step numbers for each desk and revision inside that packet. The second prints the decision.</p>
+`}).add({id:30,href:"https://flow.darkwood.com/docs/getting-started/cue-budget/",title:"Cue Budget",description:"Measure the time a caption appears alone when a second line enters.",content:`<p>Run <code>php examples/cue-budget.php</code> in the Flow component. Each packet contains two half-open intervals in milliseconds. The first stage measures their intersection and subtracts it from the first duration. The second prints both budgets.</p>
+<table>
+	<thead>
+			<tr>
+					<th>First</th>
+					<th>Second</th>
+					<th style="text-align: right">Shared</th>
+					<th style="text-align: right">First alone</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0–2000</td>
+					<td>1750–2800</td>
+					<td style="text-align: right">250</td>
+					<td style="text-align: right">1750</td>
+			</tr>
+			<tr>
+					<td>0–2000</td>
+					<td>2000–3000</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">2000</td>
+			</tr>
+			<tr>
+					<td>0–2000</td>
+					<td>500–700</td>
+					<td style="text-align: right">200</td>
+					<td style="text-align: right">1800</td>
+			</tr>
+	</tbody>
+</table>
+<p>The last case splits the first caption’s solo time into two pieces. A total of 1800 ms does not guarantee a continuous 1800 ms window. For multiple concurrent captions, merge covered intervals before subtracting them to avoid counting the same millisecond twice.</p>
+`}).add({id:31,href:"https://flow.darkwood.com/docs/getting-started/desk-guard/",title:"Desk Guard",description:"Detect the first repeated desk and document revision in a handoff trace.",content:`<p>Run <code>php examples/desk-guard.php</code>. Each packet is a complete trace. The first stage remembers step numbers for each desk and revision inside that packet. The second prints the decision.</p>
 <table>
 	<thead>
 			<tr>
@@ -915,19 +947,19 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>Returning to A after an edit can be useful. Returning with exactly the same revision warrants inspection. If routing also depends on approvals, add the approval state to the key before drawing conclusions. A finite trace alone cannot prove that a system will run forever.</p>
-`}).add({id:31,href:"https://flow.darkwood.com/docs/getting-started/dispatch-ledger/",title:"Dispatch ledger",description:"Compare a retry, a committed delivery, and a duplicate in Flow.",content:`<p>Run <code>php examples/dispatch-ledger.php</code> from the Flow package after installing dependencies.</p>
+`}).add({id:32,href:"https://flow.darkwood.com/docs/getting-started/dispatch-ledger/",title:"Dispatch ledger",description:"Compare a retry, a committed delivery, and a duplicate in Flow.",content:`<p>Run <code>php examples/dispatch-ledger.php</code> from the Flow package after installing dependencies.</p>
 <p>The flow receives a batch of dispatch events with stable parcel labels. The first attempt for A3 fails, so a later event can deliver it. B7 has its own label. The final A3 event finds a committed delivery in the ledger.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>A3 retry
 </span></span><span style="display:flex;"><span>A3 delivered
 </span></span><span style="display:flex;"><span>B7 delivered
 </span></span><span style="display:flex;"><span>A3 duplicate
 </span></span></code></pre></div><p>The example keeps the ledger in memory for one run. A service that receives messages concurrently or across restarts needs a persistent uniqueness guarantee around the effect.</p>
-`}).add({id:32,href:"https://flow.darkwood.com/docs/getting-started/field-mapping/",title:"Field mapping",description:"Read a known source field and distinguish a null value from an absent key.",content:`<p>Run <code>php examples/field-mapping.php</code> from the Flow package after installing dependencies.</p>
+`}).add({id:33,href:"https://flow.darkwood.com/docs/getting-started/field-mapping/",title:"Field mapping",description:"Read a known source field and distinguish a null value from an absent key.",content:`<p>Run <code>php examples/field-mapping.php</code> from the Flow package after installing dependencies.</p>
 <p>The flow reads <code>raw_label</code> and emits <code>label</code> when the key is present. A present null value retains its meaning. Input that uses a different key is marked as missing. Defining each direction explicitly allows input and output contracts to evolve independently.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{&#34;state&#34;:<span style="color:#009c00">&#34;mapped&#34;</span>,&#34;label&#34;:<span style="color:#009c00">&#34;Rose&#34;</span>}
 </span></span><span style="display:flex;"><span>{&#34;state&#34;:<span style="color:#009c00">&#34;null&#34;</span>,&#34;label&#34;:<span style="color:#00f">null</span>}
 </span></span><span style="display:flex;"><span>{&#34;state&#34;:<span style="color:#009c00">&#34;missing&#34;</span>}
-</span></span></code></pre></div>`}).add({id:33,href:"https://flow.darkwood.com/docs/getting-started/finish-line/",title:"Finish Line",description:"Compare start and arrival times on a shared clock.",content:`<p>Run <code>php examples/finish-line.php</code>. Each packet carries a car name, a winding delay and a travel time in seconds. The first stage adds the two durations, the second writes the arrival time.</p>
+</span></span></code></pre></div>`}).add({id:34,href:"https://flow.darkwood.com/docs/getting-started/finish-line/",title:"Finish Line",description:"Compare start and arrival times on a shared clock.",content:`<p>Run <code>php examples/finish-line.php</code>. Each packet carries a car name, a winding delay and a travel time in seconds. The first stage adds the two durations, the second writes the arrival time.</p>
 <table>
 	<thead>
 			<tr>
@@ -953,7 +985,7 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>The order of printed packets is not the ranking. Compare their arrival values. Change the orange delay to five seconds to obtain a tie.</p>
-`}).add({id:34,href:"https://flow.darkwood.com/docs/getting-started/frame-proof/",title:"Frame Proof",description:"Detect a stale photo export even when its filename stays the same.",content:`<p>A photographer removes a streetlight from a photograph. The thumbnail still has its original number. Can the old export be used?</p>
+`}).add({id:35,href:"https://flow.darkwood.com/docs/getting-started/frame-proof/",title:"Frame Proof",description:"Detect a stale photo export even when its filename stays the same.",content:`<p>A photographer removes a streetlight from a photograph. The thumbnail still has its original number. Can the old export be used?</p>
 <p>Run <strong>php examples/frame-proof.php</strong> from the Flow component. The first stage fingerprints a revision and a width. The second compares that fingerprint with the one recorded after checking the last export.</p>
 <pre><code>041 keep
 042 render separately
@@ -961,7 +993,7 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 </code></pre>
 <p>Change the width of 041 to 400. It now needs a separate render even though the revision matches. A missing record on 043 calls for inspection. No files are overwritten.</p>
 <p>In production, use an immutable revision of each input and include all rendering settings. Decode and check the actual output before accepting a matching record.</p>
-`}).add({id:35,href:"https://flow.darkwood.com/docs/getting-started/gap-budget/",title:"Gap Budget",description:"Keep phrases intact when packing audio segments into a fixed upload budget.",content:`<p>Run <strong>php examples/gap-budget.php</strong> from the Flow component. The first stage fills each part in order, opening a new one only when the next phrase would exceed 15,000,000 bytes. The second prints the remaining budget.</p>
+`}).add({id:36,href:"https://flow.darkwood.com/docs/getting-started/gap-budget/",title:"Gap Budget",description:"Keep phrases intact when packing audio segments into a fixed upload budget.",content:`<p>Run <strong>php examples/gap-budget.php</strong> from the Flow component. The first stage fills each part in order, opening a new one only when the next phrase would exceed 15,000,000 bytes. The second prints the remaining budget.</p>
 <table>
 	<thead>
 			<tr>
@@ -984,17 +1016,17 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>Try swapping the last two phrases. The first part then leaves 2,000,000 bytes. These are sample sizes. Measure the encoded file again after adding headers or overlap.</p>
-`}).add({id:36,href:"https://flow.darkwood.com/docs/getting-started/gate-echoes/",title:"Gate Echoes",description:"Separate replayed runs from repeated notices in a PHP pipeline.",content:`<p>One dispatcher sends five events to one board. Run the example from the Flow component root.</p>
+`}).add({id:37,href:"https://flow.darkwood.com/docs/getting-started/gate-echoes/",title:"Gate Echoes",description:"Separate replayed runs from repeated notices in a PHP pipeline.",content:`<p>One dispatcher sends five events to one board. Run the example from the Flow component root.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>php examples/gate-echoes.php
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>A at 0, C at 10, D at 20
 </span></span></code></pre></div><p>The first stage keeps the first occurrence of every run ID. The second remembers when a normalized message last appeared. B was processed at minute 6 and kept off the board. When it returns at minute 20, its ID is already known. D can therefore use that slot. Try giving B a new ID at minute 20 and see which run wins.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/gate-echoes.php">Read the PHP example</a> or <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day16">try the two-channel version</a>.</p>
-`}).add({id:37,href:"https://flow.darkwood.com/docs/getting-started/ice-maze/",title:"Ice Maze Audit",description:"Count rooms, passages and dead ends from a generated map.",content:`<p>Run <code>php examples/ice-maze.php</code> in the Flow component. The pipeline reads the <a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/ice-maze.txt">frozen maze</a> for seed 20261217.</p>
+`}).add({id:38,href:"https://flow.darkwood.com/docs/getting-started/ice-maze/",title:"Ice Maze Audit",description:"Count rooms, passages and dead ends from a generated map.",content:`<p>Run <code>php examples/ice-maze.php</code> in the Flow component. The pipeline reads the <a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/ice-maze.txt">frozen maze</a> for seed 20261217.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>204 rooms, 203 passages, 23 dead ends
 </span></span></code></pre></div><p>Only odd rows and odd columns contain room centers, counting from zero. The first stage counts the open sides of each room. The second divides their sum by two because a passage touches two rooms. Rooms with one open side are dead ends. The final stage prints the totals.</p>
 <p>The edge count alone cannot prove connectivity. A loop and an isolated room could cancel out in the total. The <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day17">generator</a> connects each new room to one already visited.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/ice-maze.php">Read the PHP pipeline</a></p>
-`}).add({id:38,href:"https://flow.darkwood.com/docs/getting-started/lamp-census/",title:"Lamp Census",description:"Group 2,047 different states of a ring of lamps by brightness.",content:`<p><a href="/wreath.html">Explore the interactive wreath (French controls)</a>. Press + for one tick or drag the slider to compare the start and end.</p>
+`}).add({id:39,href:"https://flow.darkwood.com/docs/getting-started/lamp-census/",title:"Lamp Census",description:"Group 2,047 different states of a ring of lamps by brightness.",content:`<p><a href="/wreath.html">Explore the interactive wreath (French controls)</a>. Press + for one tick or drag the slider to compare the start and end.</p>
 <p>Run <code>php examples/lamp-census.php</code> in the Flow component. The first stage updates 23 lamps simultaneously. A lamp lights up when one or three lamps in its neighborhood are on, including itself. The stage records a count only if the entire arrangement is new.</p>
 <p>The second stage groups those counts. The last stage multiplies each brightness by its frequency to check the energy bill for one cycle.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span> 3 lamps: 1 tick
@@ -1002,23 +1034,23 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 </span></span><span style="display:flex;"><span>11 lamps: 666 ticks
 </span></span></code></pre></div><p>These three rows are an extract. All nine rows together account for 2,047 ticks and 23,529 lamp-ticks. Stopping at the first return to five lamps would miss most of the cycle.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/lamp-census.php">PHP pipeline</a> · <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day20">Challenge and interactive page generator</a></p>
-`}).add({id:39,href:"https://flow.darkwood.com/docs/getting-started/lift-audit/",title:"Lift Audit",description:"Compare work and move counts by replaying a crane log with Flow.",content:`<p><a href="https://flow.darkwood.com/gift-stack.html">Play the gift stack</a> before reading the logs. Tap the last box the clamp should lift. Each box weighs one kilogram.</p>
+`}).add({id:40,href:"https://flow.darkwood.com/docs/getting-started/lift-audit/",title:"Lift Audit",description:"Compare work and move counts by replaying a crane log with Flow.",content:`<p><a href="https://flow.darkwood.com/gift-stack.html">Play the gift stack</a> before reading the logs. Tap the last box the clamp should lift. Each box weighs one kilogram.</p>
 <p>Run <a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/lift-audit.php">lift-audit.php</a> from the Flow directory with <code>php examples/lift-audit.php</code>.</p>
 <p>The first stage turns each lift into a new stack and records its mass. The second counts flips and sums kilograms. The last prints the final order so that a cheap but incomplete plan is easy to spot.</p>
 <p>Try adding two identical lifts of size 3. They leave the order unchanged and add 6 kg to the bill.</p>
-`}).add({id:40,href:"https://flow.darkwood.com/docs/getting-started/pane-census/",title:"Pane Census",description:"Turn every legal tiling of a stained glass window into a score histogram.",content:`<p><a href="https://flow.darkwood.com/christmas-window.html">Play the Christmas window</a>. Tap two panes sharing an edge. A frame earns a point if its symbols match. Cover every pane before counting your score.</p>
+`}).add({id:41,href:"https://flow.darkwood.com/docs/getting-started/pane-census/",title:"Pane Census",description:"Turn every legal tiling of a stained glass window into a score histogram.",content:`<p><a href="https://flow.darkwood.com/christmas-window.html">Play the Christmas window</a>. Tap two panes sharing an edge. A frame earns a point if its symbols match. Cover every pane before counting your score.</p>
 <p>Run <a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/pane-census.php">pane-census.php</a> with <code>php examples/pane-census.php</code> in the Flow directory.</p>
 <p>The first stage pairs the first uncovered pane with its right or lower neighbor. Only complete windows contribute scores. The second stage counts occurrences and sorts the bins. The final stage prints one star per tiling.</p>
 <p>The tallest bar is at six points, with 26 windows. Only one window scores eleven. Try changing the top left symbol from B to C. The distribution changes, but the bars must still add up to 100 because the pillars have not moved.</p>
-`}).add({id:41,href:"https://flow.darkwood.com/docs/getting-started/parcel-log/",title:"Parcel Log",description:"Detect repeated parcel labels within one process.",content:`<p>Run <code>php examples/parcel-log.php</code>. The first stage remembers labels. The second prints a decision for each packet.</p>
+`}).add({id:42,href:"https://flow.darkwood.com/docs/getting-started/parcel-log/",title:"Parcel Log",description:"Detect repeated parcel labels within one process.",content:`<p>Run <code>php examples/parcel-log.php</code>. The first stage remembers labels. The second prints a decision for each packet.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>P9 ship
 </span></span><span style="display:flex;"><span>P9 receipt
 </span></span><span style="display:flex;"><span>Q3 ship
 </span></span></code></pre></div><p>Restart the process and P9 ships again. A real dispatcher needs a durable receipt and coordination with the carrier. An in-memory set cannot establish what the carrier actually did.</p>
-`}).add({id:42,href:"https://flow.darkwood.com/docs/getting-started/parcel-review/",title:"Parcel Review",description:"Route a changed delivery label back to the reviewer.",content:`<p>Run <strong>php examples/parcel-review.php</strong> in Flow. The first stage compares two flat records with strict value types. The second prints <strong>Review venue</strong> because the approved North label has become South.</p>
+`}).add({id:43,href:"https://flow.darkwood.com/docs/getting-started/parcel-review/",title:"Parcel Review",description:"Route a changed delivery label back to the reviewer.",content:`<p>Run <strong>php examples/parcel-review.php</strong> in Flow. The first stage compares two flat records with strict value types. The second prints <strong>Review venue</strong> because the approved North label has become South.</p>
 <p>Try removing copies from the outgoing record. Both venue and copies now require review. Reorder the original keys without editing their values to get <strong>Unchanged</strong>.</p>
 <p>This exercise finds differences in trusted snapshots. It does not authenticate the reviewer or authorize a shipment.</p>
-`}).add({id:43,href:"https://flow.darkwood.com/docs/getting-started/proof-roster/",title:"Proof Roster",description:"Detect a missing test even when the expected and actual totals agree.",content:`<p>Run <strong>php examples/proof-roster.php</strong> in the Flow component. Three completion events arrive. One test ran twice and another never reported.</p>
+`}).add({id:44,href:"https://flow.darkwood.com/docs/getting-started/proof-roster/",title:"Proof Roster",description:"Detect a missing test even when the expected and actual totals agree.",content:`<p>Run <strong>php examples/proof-roster.php</strong> in the Flow component. Three completion events arrive. One test ran twice and another never reported.</p>
 <table>
 	<thead>
 			<tr>
@@ -1042,21 +1074,21 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>Replace the second export with refund. The roster now balances. This stage checks the presence of expected names only. Check the result of each test and reject unexpected names before approving a release.</p>
-`}).add({id:44,href:"https://flow.darkwood.com/docs/getting-started/quay-clock/",title:"Quay Clock",description:"Inspect outstanding deliveries at a fixed clock tick.",content:`<p>At minute 30 the dispatch tray is empty. A left at 8, B at 2, C at 24 and D at 20. Only B has a receipt. Which calls are worth checking at the ten-minute mark?</p>
+`}).add({id:45,href:"https://flow.darkwood.com/docs/getting-started/quay-clock/",title:"Quay Clock",description:"Inspect outstanding deliveries at a fixed clock tick.",content:`<p>At minute 30 the dispatch tray is empty. A left at 8, B at 2, C at 24 and D at 20. Only B has a receipt. Which calls are worth checking at the ten-minute mark?</p>
 <p>Run <code>php examples/quay-clock.php</code>. Each packet carries a name, a dispatch minute and a receipt flag. The first stage tests the receipt before it compares elapsed time with the threshold. The second prints a decision.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>A check
 </span></span><span style="display:flex;"><span>B closed
 </span></span><span style="display:flex;"><span>C wait
 </span></span><span style="display:flex;"><span>D check
 </span></span></code></pre></div><p>D is exactly on the boundary. Change the threshold to 11 and D will wait. A check is an invitation to inspect the work, never an automatic second dispatch.</p>
-`}).add({id:45,href:"https://flow.darkwood.com/docs/getting-started/rank-gallery-routes/",title:"Rank Gallery Routes",description:"Compare complete routes through a fictional museum.",content:`<p>Compare routes between two museum wings. Each terminal-to-terminal leg is already measured and each doorway adds one step. The pipeline sums each route, sorts the totals, and prints the results.</p>
+`}).add({id:46,href:"https://flow.darkwood.com/docs/getting-started/rank-gallery-routes/",title:"Rank Gallery Routes",description:"Compare complete routes through a fictional museum.",content:`<p>Compare routes between two museum wings. Each terminal-to-terminal leg is already measured and each doorway adds one step. The pipeline sums each route, sorts the totals, and prints the results.</p>
 <p>Run from the Flow component root.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>php examples/rank-gallery-routes.php
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>South: 9 steps
 </span></span><span style="display:flex;"><span>North: 16 steps
 </span></span></code></pre></div><p>The north door is closer to the entrance. The south route still wins because its remaining leg is shorter. This example compares two known routes using original data.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/rank-gallery-routes.php">Open the PHP source</a>.</p>
-`}).add({id:46,href:"https://flow.darkwood.com/docs/getting-started/receipt-frontier/",title:"Receipt Frontier",description:"Find the first sheet that needs inspection after a printer loses contact.",content:`<p>Run <strong>php examples/receipt-frontier.php</strong> from the Flow component. The manifest contains sheets 41, 42, 43 and 47. The first stage removes jobs with receipts. The second reports the earliest remaining sheet in manifest order.</p>
+`}).add({id:47,href:"https://flow.darkwood.com/docs/getting-started/receipt-frontier/",title:"Receipt Frontier",description:"Find the first sheet that needs inspection after a printer loses contact.",content:`<p>Run <strong>php examples/receipt-frontier.php</strong> from the Flow component. The manifest contains sheets 41, 42, 43 and 47. The first stage removes jobs with receipts. The second reports the earliest remaining sheet in manifest order.</p>
 <table>
 	<thead>
 			<tr>
@@ -1080,7 +1112,7 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>A missing receipt calls for checking the press ledger before a reprint. The duplicate 43 gives no information about 42. Sheets 44 to 46 belong to a different order.</p>
-`}).add({id:47,href:"https://flow.darkwood.com/docs/getting-started/receipt-replay/",title:"Receipt Replay",description:"Plan a safe retry after a missing delivery receipt.",content:`<p>Five jobs arrive for edition 13. Two request the same French blog post. The English post has no receipt. The German request was explicitly rejected. The French feed has never been sent.</p>
+`}).add({id:48,href:"https://flow.darkwood.com/docs/getting-started/receipt-replay/",title:"Receipt Replay",description:"Plan a safe retry after a missing delivery receipt.",content:`<p>Five jobs arrive for edition 13. Two request the same French blog post. The English post has no receipt. The German request was explicitly rejected. The French feed has never been sent.</p>
 <p>Run from the Flow component root.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>php examples/receipt-replay.php
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>skip blog:fr
@@ -1090,7 +1122,7 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 </span></span></code></pre></div><p>The first stage removes identical requests within this batch. The second consults a simulated ledger. The last prints a plan without sending anything. Change the English receipt to <code>published</code> and rerun. Only its decision changes.</p>
 <p>Here the entire batch shares one edition and account. Include both in the key when mixing batches. In production, reserve the key atomically before delivery and persist the result across restarts.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/receipt-replay.php">Open the PHP source</a></p>
-`}).add({id:48,href:"https://flow.darkwood.com/docs/getting-started/rim-distance/",title:"Rim Distance",description:"Measure the signed distance from a point to a circle in Flow.",content:`<p>Run <code>php examples/rim-distance.php</code> in the Flow component. Each packet holds a horizontal offset, a vertical offset and a positive radius, in the same units. The first stage subtracts the radius from the length of the offset vector. The next prints the signed result.</p>
+`}).add({id:49,href:"https://flow.darkwood.com/docs/getting-started/rim-distance/",title:"Rim Distance",description:"Measure the signed distance from a point to a circle in Flow.",content:`<p>Run <code>php examples/rim-distance.php</code> in the Flow component. Each packet holds a horizontal offset, a vertical offset and a positive radius, in the same units. The first stage subtracts the radius from the length of the offset vector. The next prints the signed result.</p>
 <table>
 	<thead>
 			<tr>
@@ -1118,21 +1150,21 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>The sign selects the side of the rim. Use the unrounded magnitude when testing a tolerance. For an annulus with half-width 0.25, accept both −0.25 and +0.25.</p>
-`}).add({id:49,href:"https://flow.darkwood.com/docs/getting-started/route-audit/",title:"Route Audit",description:"Compare elapsed minutes across three simulated delivery traces.",content:`<p>Run <code>php examples/route-audit.php</code> in the Flow component. Each row lists the minutes spent on six consecutive links in the <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day18">winter market network</a>. These are fictional timings.</p>
+`}).add({id:50,href:"https://flow.darkwood.com/docs/getting-started/route-audit/",title:"Route Audit",description:"Compare elapsed minutes across three simulated delivery traces.",content:`<p>Run <code>php examples/route-audit.php</code> in the Flow component. Each row lists the minutes spent on six consecutive links in the <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day18">winter market network</a>. These are fictional timings.</p>
 <p>The first stage sums each trace. The second keeps the labels while sorting by arrival time and subtracts the best time. The last stage prints the delay.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Review + RSS: 14 min (+0)
 </span></span><span style="display:flex;"><span>Review + digest: 16 min (+2)
 </span></span><span style="display:flex;"><span>Preview + RSS: 21 min (+7)
 </span></span></code></pre></div><p>Try changing the last entry of the first array from 2 to 4. Only that trace changes. This compares recorded trips. To simulate a shared link failure across all possible routes, use the network solver linked above.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/route-audit.php">Read the PHP pipeline</a></p>
-`}).add({id:50,href:"https://flow.darkwood.com/docs/getting-started/slot-costs/",title:"Slot Costs",description:"Compare the full cost of two possible schedules in PHP.",content:`<p>Two fictional jobs share one morning and one evening slot. A costs 1 credit in the morning or 3 in the evening. B costs 2 or 9. Both orders are allowed.</p>
+`}).add({id:51,href:"https://flow.darkwood.com/docs/getting-started/slot-costs/",title:"Slot Costs",description:"Compare the full cost of two possible schedules in PHP.",content:`<p>Two fictional jobs share one morning and one evening slot. A costs 1 credit in the morning or 3 in the evening. B costs 2 or 9. Both orders are allowed.</p>
 <p>Run from the Flow component root.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>php examples/slot-costs.php
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>BA: 5 credits
 </span></span><span style="display:flex;"><span>AB: 10 credits
 </span></span></code></pre></div><p>The first stage prices each complete schedule. The next sorts the totals. The last prints the ranking. Change the evening price of B to 4 to make both schedules cost 5. At 3, AB wins.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/slot-costs.php">Read the PHP example</a> or <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day15">try the full 24-edition challenge</a>.</p>
-`}).add({id:51,href:"https://flow.darkwood.com/docs/getting-started/slot-waste/",title:"Slot Waste",description:"Find padding slots in two different schedules for four token sequences.",content:`<p>Run <strong>php examples/slot-waste.php</strong> in Flow. Each pair is padded to the longer sequence. The first stage measures the length difference in each pair. The second adds the two gaps.</p>
+`}).add({id:52,href:"https://flow.darkwood.com/docs/getting-started/slot-waste/",title:"Slot Waste",description:"Find padding slots in two different schedules for four token sequences.",content:`<p>Run <strong>php examples/slot-waste.php</strong> in Flow. Each pair is padded to the longer sequence. The first stage measures the length difference in each pair. The second adds the two gaps.</p>
 <table>
 	<thead>
 			<tr>
@@ -1155,7 +1187,7 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>Try four equal lengths. Both schedules now have zero padding. Measure wait time independently if requests arrive one by one.</p>
-`}).add({id:52,href:"https://flow.darkwood.com/docs/getting-started/spill-path/",title:"Spill Path",description:"Measure the distance from a changed layer to its dependants.",content:`<p>Run <strong>php examples/spill-path.php</strong> in the Flow component. Each input names a changed layer. The first stage follows arrows from ingredients to consumers and records the shortest distance in edges. The second prints each affected layer once.</p>
+`}).add({id:53,href:"https://flow.darkwood.com/docs/getting-started/spill-path/",title:"Spill Path",description:"Measure the distance from a changed layer to its dependants.",content:`<p>Run <strong>php examples/spill-path.php</strong> in the Flow component. Each input names a changed layer. The first stage follows arrows from ingredients to consumers and records the shortest distance in edges. The second prints each affected layer once.</p>
 <table>
 	<thead>
 			<tr>
@@ -1178,7 +1210,7 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>A sky edit leaves the water texture intact in this model because the reflection uses only the trees. Extend the example by adding reflection to the sky list and compare the two runs. A hop count helps explain impact. A build still has to wait for every required input.</p>
-`}).add({id:53,href:"https://flow.darkwood.com/docs/getting-started/stream-seal/",title:"Stream Seal",description:"Detect missing packets and unclosed streams before publishing.",content:`<p>Run <code>php examples/stream-seal.php</code> in the Flow component. The first stage checks an ordered batch. The second prints its status.</p>
+`}).add({id:54,href:"https://flow.darkwood.com/docs/getting-started/stream-seal/",title:"Stream Seal",description:"Detect missing packets and unclosed streams before publishing.",content:`<p>Run <code>php examples/stream-seal.php</code> in the Flow component. The first stage checks an ordered batch. The second prints its status.</p>
 <table>
 	<thead>
 			<tr>
@@ -1211,12 +1243,12 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>This example uses one-based sequence numbers and an explicit end event. A complete sequence says nothing about the factual accuracy of its contents. A real receiver also needs a timeout and a stable stream identifier.</p>
-`}).add({id:54,href:"https://flow.darkwood.com/docs/getting-started/topic-bridges/",title:"Topic Bridges",description:"Find intermediate cards by intersecting topics in PHP.",content:`<p>Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.</p>
+`}).add({id:55,href:"https://flow.darkwood.com/docs/getting-started/topic-bridges/",title:"Topic Bridges",description:"Find intermediate cards by intersecting topics in PHP.",content:`<p>Which cards can link Advent of Code to Slide in two hops? This small example tests four candidates. A match needs one topic in common with each endpoint.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>php examples/topic-bridges.php
 </span></span><span style="display:flex;"><span>php examples/topic-bridges.php php
 </span></span></code></pre></div><p>The first run lists three choices. Uniflow shares PHP with the starting card but has no topic in common with Slide. Ignoring PHP removes all three routes. This only rules out two-hop routes among the candidates. Use the <a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day14">full graph traversal</a> to check longer paths.</p>
 <p><a href="https://github.com/darkwood-com/darkwood/blob/main/library/darkwood-php/src/Darkwood/Component/Flow/examples/topic-bridges.php">Open the PHP example</a></p>
-`}).add({id:55,href:"https://flow.darkwood.com/docs/getting-started/vote-trace/",title:"Vote Trace",description:"Route conflicting verdicts to a review queue by case number.",content:`<p>Run <code>php examples/vote-trace.php</code>. Each packet holds a case number and two boolean decisions. The first stage compares the votes and the second prints the case number with the next action.</p>
+`}).add({id:56,href:"https://flow.darkwood.com/docs/getting-started/vote-trace/",title:"Vote Trace",description:"Route conflicting verdicts to a review queue by case number.",content:`<p>Run <code>php examples/vote-trace.php</code>. Each packet holds a case number and two boolean decisions. The first stage compares the votes and the second prints the case number with the next action.</p>
 <table>
 	<thead>
 			<tr>
@@ -1254,7 +1286,7 @@ cubic metre to millimetres of equivalent water. At 40 cm, inputs of 150 and
 	</tbody>
 </table>
 <p>Both judges accept half of the cases. Agreement includes the joint rejection. Change the second ballot to match the first and compare the number of cases needing review. Agreement cannot establish accuracy without an independent decision.</p>
-`}).add({id:56,href:"https://flow.darkwood.com/docs/getting-started/yield-ledger/",title:"Yield Ledger",description:"Keep the cost of rejected batches when comparing two ticket desks.",content:`<p>Run <strong>php examples/yield-ledger.php</strong> from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.</p>
+`}).add({id:57,href:"https://flow.darkwood.com/docs/getting-started/yield-ledger/",title:"Yield Ledger",description:"Keep the cost of rejected batches when comparing two ticket desks.",content:`<p>Run <strong>php examples/yield-ledger.php</strong> from the component root. Each row supplies a desk, a cost in cents and a count of accepted tickets in a teaching example.</p>
 <p>Desk A spends 300 cents twice. Only the second batch yields five valid tickets. Desk B spends 800 cents for ten. Desk C never produces a usable ticket.</p>
 <pre><code>A 120.00 cents
 B 80.00 cents

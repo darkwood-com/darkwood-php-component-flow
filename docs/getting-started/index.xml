@@ -271,7 +271,38 @@ whose other tracks already appeared in training.&lt;/p&gt;</description></item><
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;6 products: 82 points
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;7 products: 81 points
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;8 products: 76 points
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;A 95% quality floor requires 78 whole points. Seven products fit, eight do not. The &lt;a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day19"&gt;challenge solver&lt;/a&gt; then minimizes credits within the eligible group. This explains why the chosen plan scores 79 even though 81 is attainable.&lt;/p&gt;</description></item><item><title>Desk Guard</title><link>https://flow.darkwood.com/docs/getting-started/desk-guard/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/desk-guard/</guid><description>&lt;p&gt;Run &lt;code&gt;php examples/desk-guard.php&lt;/code&gt;. Each packet is a complete trace. The first stage remembers step numbers for each desk and revision inside that packet. The second prints the decision.&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;A 95% quality floor requires 78 whole points. Seven products fit, eight do not. The &lt;a href="https://github.com/darkwood-com/darkwood/tree/main/library/content-adventofcode/2026/darkwood/day19"&gt;challenge solver&lt;/a&gt; then minimizes credits within the eligible group. This explains why the chosen plan scores 79 even though 81 is attainable.&lt;/p&gt;</description></item><item><title>Cue Budget</title><link>https://flow.darkwood.com/docs/getting-started/cue-budget/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/cue-budget/</guid><description>&lt;p&gt;Run &lt;code&gt;php examples/cue-budget.php&lt;/code&gt; in the Flow component. Each packet contains two half-open intervals in milliseconds. The first stage measures their intersection and subtracts it from the first duration. The second prints both budgets.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;First&lt;/th&gt;
+&lt;th&gt;Second&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Shared&lt;/th&gt;
+&lt;th style="text-align: right"&gt;First alone&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;0–2000&lt;/td&gt;
+&lt;td&gt;1750–2800&lt;/td&gt;
+&lt;td style="text-align: right"&gt;250&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1750&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;0–2000&lt;/td&gt;
+&lt;td&gt;2000–3000&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;2000&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;0–2000&lt;/td&gt;
+&lt;td&gt;500–700&lt;/td&gt;
+&lt;td style="text-align: right"&gt;200&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1800&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The last case splits the first caption’s solo time into two pieces. A total of 1800 ms does not guarantee a continuous 1800 ms window. For multiple concurrent captions, merge covered intervals before subtracting them to avoid counting the same millisecond twice.&lt;/p&gt;</description></item><item><title>Desk Guard</title><link>https://flow.darkwood.com/docs/getting-started/desk-guard/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://flow.darkwood.com/docs/getting-started/desk-guard/</guid><description>&lt;p&gt;Run &lt;code&gt;php examples/desk-guard.php&lt;/code&gt;. Each packet is a complete trace. The first stage remembers step numbers for each desk and revision inside that packet. The second prints the decision.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
